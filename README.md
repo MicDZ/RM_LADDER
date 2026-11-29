@@ -52,7 +52,7 @@ python3 -m http.server 8000
 │   ├── robot_data_2026.json          # 2026 赛季数据
 │   ├── robot_data_2025.json          # 2025 赛季数据
 │   ├── game_data_2024.json           # 2024 赛季数据
-│   ├── score_history.json            # 积分榜历史（2020-2025）
+│   ├── score_history.json            # 积分榜历史（2020-2026）
 │   ├── assessment_history.json       # 完整形态考核历史（2021-2026）
 │   ├── goldcoin_history.json         # 初始金币历史（2022-2026）
 │   ├── forum_reports_2026.json       # BBS 论坛技术报告

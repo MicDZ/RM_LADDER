@@ -1826,7 +1826,7 @@ let assemblyStats2026 = null;
 let dartStats2026 = null;
 let radarStats2026 = null;
 let terrainStats2026 = null;
-let robotAwards2026 = null;
+let robotAwardsByYear = null;
 let scoreHistory = null;
 let assessmentHistory = null;
 let goldcoinHistory = null;
@@ -1959,14 +1959,18 @@ async function loadTerrainStats() {
 }
 
 async function loadRobotAwards() {
-  if (robotAwards2026) return robotAwards2026;
-  try {
-    const resp = await fetch('static/robot_awards_2026.json');
-    robotAwards2026 = await resp.json();
-  } catch (e) {
-    robotAwards2026 = {};
-  }
-  return robotAwards2026;
+  if (robotAwardsByYear) return robotAwardsByYear;
+  const years = ['2026', '2025', '2024'];
+  const entries = await Promise.all(years.map(async y => {
+    try {
+      const resp = await fetch(`static/robot_awards_${y}.json`);
+      return [y, resp.ok ? await resp.json() : {}];
+    } catch (e) {
+      return [y, {}];
+    }
+  }));
+  robotAwardsByYear = Object.fromEntries(entries);
+  return robotAwardsByYear;
 }
 
 async function loadCollegeLogos() {
@@ -3151,8 +3155,10 @@ function getFieldRank(type, field, zoneId, year, college, rankMode = 'best') {
 }
 
 function getRobotAwardBadgeHtml(college, type, year) {
-  if (year !== '2026' || !robotAwards2026 || !robotAwards2026.awards) return '';
-  const award = robotAwards2026.awards[college]?.[type];
+  const data = robotAwardsByYear?.[year];
+  if (!data || !data.awards) return '';
+  const parenNorm = college ? college.replace(/\(/g, '（').replace(/\)/g, '）') : college;
+  const award = data.awards[college]?.[type] || data.awards[parenNorm]?.[type];
   if (!award) return '';
   const clsMap = {
     '一等奖': 'award-first',
@@ -3161,8 +3167,8 @@ function getRobotAwardBadgeHtml(college, type, year) {
     '优秀奖': 'award-honorable',
   };
   const cls = clsMap[award] || 'award-honorable';
-  const source = robotAwards2026.source || 'https://www.robomaster.com/zh-CN/resource/pages/announcement/1920';
-  const title = robotAwards2026.title || 'RoboMaster 2026 机器人竞技奖获奖名单';
+  const source = data.source || '';
+  const title = data.title || `RoboMaster ${year} 机器人竞技奖获奖名单`;
   return `<a class="award-badge ${cls}" href="${esc(source)}" target="_blank" rel="noopener" title="${esc(title)}">机器人竞技奖 · ${esc(award)}</a>`;
 }
 
@@ -6121,6 +6127,13 @@ const COLLEGE_RENAMES = {
   '合肥工业大学宣城校区': '合肥工业大学（宣城校区）',
   '桂林电子科技大学信息科技学院': '桂林信息科技学院',
   '北京理工大学（珠海）': '北京理工大学珠海学院',
+  '应急管理大学': '华北科技学院',
+  '深圳信息职业技术学院': '深圳信息职业技术大学',
+  '重庆三峡学院': '重庆三峡科技大学',
+  '陆军勤务学院': '联勤保障部队工程大学',
+  '闽江学院': '闽江大学',
+  '陆军装甲兵学院': '陆军兵种大学',
+  '常熟理工学院': '苏州工学院',
 };
 function normCollegeName(name) {
   if (!name) return name;

@@ -1,0 +1,834 @@
+{
+  "source": "https://www.robomaster.com/zh-CN/resource/pages/announcement/1761",
+  "title": "RoboMaster 2024机甲大师超级对抗赛机器人竞技奖获奖名单",
+  "date": "2024-08-26",
+  "awards": {
+    "上海交通大学": {
+      "Hero": "一等奖",
+      "Sapper": "二等奖",
+      "Infantry": "一等奖",
+      "Airplane": "一等奖",
+      "Guard": "二等奖",
+      "Dart": "一等奖",
+      "Radar": "一等奖"
+    },
+    "上海工程技术大学": {
+      "Hero": "二等奖",
+      "Sapper": "二等奖",
+      "Infantry": "一等奖",
+      "Airplane": "三等奖",
+      "Guard": "二等奖",
+      "Dart": "二等奖",
+      "Radar": "三等奖"
+    },
+    "上海科技大学": {
+      "Hero": "三等奖",
+      "Sapper": "三等奖",
+      "Infantry": "三等奖",
+      "Airplane": "三等奖",
+      "Guard": "三等奖",
+      "Dart": "三等奖"
+    },
+    "东北大学": {
+      "Hero": "一等奖",
+      "Sapper": "一等奖",
+      "Infantry": "二等奖",
+      "Airplane": "二等奖",
+      "Guard": "一等奖",
+      "Dart": "二等奖",
+      "Radar": "二等奖"
+    },
+    "东北大学秦皇岛分校": {
+      "Hero": "三等奖",
+      "Sapper": "三等奖",
+      "Infantry": "三等奖",
+      "Guard": "三等奖",
+      "Dart": "三等奖",
+      "Radar": "二等奖"
+    },
+    "东北林业大学": {
+      "Hero": "三等奖",
+      "Sapper": "三等奖",
+      "Infantry": "三等奖",
+      "Airplane": "三等奖",
+      "Guard": "三等奖",
+      "Dart": "三等奖",
+      "Radar": "三等奖"
+    },
+    "东华大学": {
+      "Hero": "三等奖",
+      "Sapper": "三等奖",
+      "Infantry": "三等奖",
+      "Airplane": "三等奖",
+      "Guard": "三等奖",
+      "Radar": "三等奖"
+    },
+    "东南大学": {
+      "Hero": "二等奖",
+      "Sapper": "二等奖",
+      "Infantry": "三等奖",
+      "Airplane": "三等奖",
+      "Guard": "一等奖",
+      "Dart": "三等奖",
+      "Radar": "三等奖"
+    },
+    "东莞理工学院": {
+      "Hero": "三等奖",
+      "Sapper": "二等奖",
+      "Infantry": "二等奖",
+      "Airplane": "三等奖",
+      "Guard": "三等奖",
+      "Dart": "二等奖",
+      "Radar": "三等奖"
+    },
+    "中北大学": {
+      "Hero": "三等奖",
+      "Sapper": "三等奖",
+      "Infantry": "二等奖",
+      "Airplane": "三等奖",
+      "Guard": "三等奖",
+      "Dart": "三等奖"
+    },
+    "中南大学": {
+      "Hero": "二等奖",
+      "Sapper": "一等奖",
+      "Infantry": "二等奖",
+      "Airplane": "一等奖",
+      "Guard": "二等奖",
+      "Dart": "二等奖",
+      "Radar": "三等奖"
+    },
+    "中国石油大学（北京）": {
+      "Hero": "三等奖",
+      "Sapper": "三等奖",
+      "Infantry": "三等奖",
+      "Airplane": "三等奖",
+      "Guard": "三等奖",
+      "Dart": "三等奖",
+      "Radar": "三等奖"
+    },
+    "中国石油大学（华东）": {
+      "Hero": "二等奖",
+      "Sapper": "二等奖",
+      "Infantry": "一等奖",
+      "Airplane": "二等奖",
+      "Guard": "二等奖",
+      "Dart": "二等奖",
+      "Radar": "二等奖"
+    },
+    "中国矿业大学": {
+      "Hero": "三等奖",
+      "Sapper": "一等奖",
+      "Infantry": "三等奖",
+      "Airplane": "三等奖",
+      "Guard": "一等奖",
+      "Dart": "二等奖",
+      "Radar": "三等奖"
+    },
+    "中国科学技术大学": {
+      "Hero": "二等奖",
+      "Sapper": "一等奖",
+      "Infantry": "二等奖",
+      "Airplane": "三等奖",
+      "Guard": "二等奖",
+      "Dart": "三等奖",
+      "Radar": "二等奖"
+    },
+    "五邑大学": {
+      "Hero": "一等奖",
+      "Sapper": "二等奖",
+      "Infantry": "三等奖",
+      "Airplane": "三等奖",
+      "Guard": "三等奖",
+      "Dart": "二等奖",
+      "Radar": "三等奖"
+    },
+    "佛山大学": {
+      "Hero": "三等奖",
+      "Sapper": "三等奖",
+      "Infantry": "三等奖",
+      "Airplane": "二等奖",
+      "Guard": "三等奖",
+      "Dart": "二等奖",
+      "Radar": "二等奖"
+    },
+    "内蒙古科技大学": {
+      "Hero": "三等奖",
+      "Sapper": "三等奖",
+      "Infantry": "三等奖",
+      "Guard": "三等奖",
+      "Dart": "三等奖",
+      "Radar": "一等奖"
+    },
+    "北京信息科技大学": {
+      "Hero": "三等奖",
+      "Sapper": "三等奖",
+      "Infantry": "三等奖",
+      "Airplane": "三等奖",
+      "Guard": "三等奖"
+    },
+    "北京理工大学": {
+      "Hero": "一等奖",
+      "Sapper": "一等奖",
+      "Infantry": "一等奖",
+      "Airplane": "三等奖",
+      "Guard": "三等奖",
+      "Dart": "三等奖",
+      "Radar": "二等奖"
+    },
+    "北京理工大学珠海学院": {
+      "Hero": "三等奖",
+      "Sapper": "三等奖",
+      "Infantry": "二等奖",
+      "Airplane": "一等奖",
+      "Guard": "三等奖",
+      "Dart": "一等奖",
+      "Radar": "二等奖"
+    },
+    "北京科技大学": {
+      "Hero": "三等奖",
+      "Sapper": "三等奖",
+      "Infantry": "三等奖",
+      "Airplane": "一等奖",
+      "Guard": "三等奖",
+      "Dart": "一等奖",
+      "Radar": "三等奖"
+    },
+    "华东理工大学": {
+      "Hero": "三等奖",
+      "Sapper": "二等奖",
+      "Infantry": "三等奖",
+      "Airplane": "三等奖",
+      "Guard": "一等奖",
+      "Dart": "三等奖",
+      "Radar": "三等奖"
+    },
+    "华中科技大学": {
+      "Hero": "二等奖",
+      "Sapper": "三等奖",
+      "Infantry": "二等奖",
+      "Airplane": "二等奖",
+      "Guard": "二等奖",
+      "Dart": "二等奖",
+      "Radar": "一等奖"
+    },
+    "华北理工大学": {
+      "Hero": "三等奖",
+      "Sapper": "二等奖",
+      "Infantry": "三等奖",
+      "Airplane": "三等奖",
+      "Guard": "三等奖",
+      "Dart": "三等奖",
+      "Radar": "三等奖"
+    },
+    "华北科技学院": {
+      "Hero": "二等奖",
+      "Sapper": "三等奖",
+      "Infantry": "三等奖",
+      "Airplane": "二等奖",
+      "Guard": "二等奖",
+      "Dart": "二等奖",
+      "Radar": "二等奖"
+    },
+    "华南农业大学": {
+      "Hero": "二等奖",
+      "Sapper": "二等奖",
+      "Infantry": "一等奖",
+      "Airplane": "二等奖",
+      "Guard": "一等奖",
+      "Dart": "一等奖",
+      "Radar": "二等奖"
+    },
+    "华南师范大学": {
+      "Hero": "三等奖",
+      "Sapper": "二等奖",
+      "Infantry": "二等奖",
+      "Guard": "三等奖",
+      "Dart": "二等奖",
+      "Radar": "二等奖"
+    },
+    "华南理工大学": {
+      "Hero": "三等奖",
+      "Sapper": "三等奖",
+      "Infantry": "三等奖",
+      "Airplane": "一等奖",
+      "Guard": "三等奖",
+      "Dart": "一等奖",
+      "Radar": "二等奖"
+    },
+    "南京理工大学": {
+      "Hero": "三等奖",
+      "Sapper": "三等奖",
+      "Infantry": "三等奖",
+      "Airplane": "三等奖",
+      "Guard": "二等奖",
+      "Dart": "一等奖",
+      "Radar": "一等奖"
+    },
+    "南京航空航天大学": {
+      "Hero": "一等奖",
+      "Sapper": "三等奖",
+      "Infantry": "三等奖",
+      "Airplane": "二等奖",
+      "Guard": "三等奖",
+      "Dart": "二等奖",
+      "Radar": "三等奖"
+    },
+    "南京航空航天大学金城学院": {
+      "Hero": "二等奖",
+      "Sapper": "二等奖",
+      "Infantry": "三等奖",
+      "Airplane": "三等奖",
+      "Guard": "三等奖",
+      "Dart": "三等奖"
+    },
+    "南华大学": {
+      "Hero": "三等奖",
+      "Sapper": "三等奖",
+      "Infantry": "三等奖",
+      "Guard": "三等奖",
+      "Dart": "三等奖",
+      "Radar": "三等奖"
+    },
+    "南方科技大学": {
+      "Hero": "二等奖",
+      "Sapper": "三等奖",
+      "Infantry": "三等奖",
+      "Airplane": "二等奖",
+      "Guard": "三等奖",
+      "Dart": "三等奖",
+      "Radar": "三等奖"
+    },
+    "南昌大学": {
+      "Hero": "一等奖",
+      "Sapper": "二等奖",
+      "Infantry": "一等奖",
+      "Airplane": "三等奖",
+      "Guard": "二等奖",
+      "Dart": "三等奖",
+      "Radar": "三等奖"
+    },
+    "厦门大学": {
+      "Hero": "三等奖",
+      "Sapper": "三等奖",
+      "Infantry": "三等奖",
+      "Airplane": "三等奖",
+      "Guard": "三等奖",
+      "Dart": "三等奖",
+      "Radar": "三等奖"
+    },
+    "厦门大学嘉庚学院": {
+      "Hero": "三等奖",
+      "Sapper": "三等奖",
+      "Infantry": "三等奖",
+      "Guard": "三等奖",
+      "Dart": "三等奖",
+      "Radar": "三等奖"
+    },
+    "厦门理工学院": {
+      "Hero": "三等奖",
+      "Sapper": "二等奖",
+      "Infantry": "二等奖",
+      "Guard": "三等奖",
+      "Dart": "二等奖",
+      "Radar": "一等奖"
+    },
+    "合肥工业大学": {
+      "Hero": "三等奖",
+      "Sapper": "一等奖",
+      "Infantry": "三等奖",
+      "Guard": "二等奖",
+      "Dart": "三等奖",
+      "Radar": "三等奖"
+    },
+    "合肥工业大学（宣城校区）": {
+      "Hero": "三等奖",
+      "Sapper": "三等奖",
+      "Infantry": "三等奖",
+      "Airplane": "三等奖",
+      "Guard": "三等奖",
+      "Dart": "三等奖",
+      "Radar": "三等奖"
+    },
+    "吉林大学": {
+      "Hero": "一等奖",
+      "Sapper": "三等奖",
+      "Infantry": "三等奖",
+      "Airplane": "三等奖",
+      "Guard": "三等奖",
+      "Dart": "三等奖",
+      "Radar": "三等奖"
+    },
+    "同济大学": {
+      "Hero": "三等奖",
+      "Sapper": "三等奖",
+      "Infantry": "三等奖",
+      "Airplane": "二等奖",
+      "Guard": "三等奖",
+      "Dart": "二等奖",
+      "Radar": "三等奖"
+    },
+    "哈尔滨工业大学": {
+      "Hero": "二等奖",
+      "Sapper": "一等奖",
+      "Infantry": "三等奖",
+      "Airplane": "三等奖",
+      "Guard": "一等奖",
+      "Dart": "一等奖",
+      "Radar": "一等奖"
+    },
+    "哈尔滨工业大学（威海）": {
+      "Hero": "一等奖",
+      "Sapper": "三等奖",
+      "Infantry": "三等奖",
+      "Airplane": "二等奖",
+      "Guard": "二等奖",
+      "Dart": "二等奖",
+      "Radar": "二等奖"
+    },
+    "哈尔滨工业大学（深圳）": {
+      "Hero": "二等奖",
+      "Sapper": "一等奖",
+      "Infantry": "三等奖",
+      "Airplane": "二等奖",
+      "Guard": "一等奖",
+      "Dart": "三等奖",
+      "Radar": "一等奖"
+    },
+    "哈尔滨工程大学": {
+      "Hero": "三等奖",
+      "Sapper": "二等奖",
+      "Infantry": "二等奖",
+      "Airplane": "一等奖",
+      "Guard": "三等奖",
+      "Dart": "二等奖",
+      "Radar": "三等奖"
+    },
+    "四川大学": {
+      "Hero": "三等奖",
+      "Sapper": "一等奖",
+      "Infantry": "三等奖",
+      "Airplane": "三等奖",
+      "Guard": "二等奖",
+      "Dart": "三等奖",
+      "Radar": "三等奖"
+    },
+    "国防科技大学": {
+      "Hero": "三等奖",
+      "Sapper": "三等奖",
+      "Infantry": "二等奖",
+      "Airplane": "二等奖",
+      "Guard": "三等奖",
+      "Dart": "一等奖",
+      "Radar": "三等奖"
+    },
+    "大连理工大学": {
+      "Hero": "一等奖",
+      "Sapper": "二等奖",
+      "Infantry": "三等奖",
+      "Airplane": "三等奖",
+      "Guard": "一等奖",
+      "Dart": "二等奖",
+      "Radar": "一等奖"
+    },
+    "天津大学": {
+      "Hero": "一等奖",
+      "Sapper": "三等奖",
+      "Infantry": "二等奖",
+      "Guard": "二等奖",
+      "Dart": "三等奖",
+      "Radar": "一等奖"
+    },
+    "太原工业学院": {
+      "Hero": "二等奖",
+      "Sapper": "三等奖",
+      "Infantry": "一等奖",
+      "Airplane": "三等奖",
+      "Guard": "二等奖",
+      "Dart": "三等奖",
+      "Radar": "二等奖"
+    },
+    "太原理工大学": {
+      "Hero": "三等奖",
+      "Sapper": "二等奖",
+      "Infantry": "一等奖",
+      "Airplane": "三等奖",
+      "Guard": "一等奖",
+      "Dart": "二等奖",
+      "Radar": "三等奖"
+    },
+    "太原科技大学": {
+      "Hero": "三等奖",
+      "Sapper": "三等奖",
+      "Infantry": "二等奖",
+      "Guard": "二等奖",
+      "Dart": "二等奖",
+      "Radar": "三等奖"
+    },
+    "安徽信息工程学院": {
+      "Hero": "三等奖",
+      "Sapper": "三等奖",
+      "Infantry": "三等奖",
+      "Airplane": "三等奖",
+      "Guard": "二等奖",
+      "Dart": "三等奖"
+    },
+    "山东理工大学": {
+      "Hero": "三等奖",
+      "Sapper": "三等奖",
+      "Infantry": "三等奖",
+      "Guard": "三等奖",
+      "Dart": "三等奖",
+      "Radar": "三等奖"
+    },
+    "山东科技大学": {
+      "Hero": "二等奖",
+      "Sapper": "三等奖",
+      "Infantry": "二等奖",
+      "Guard": "二等奖",
+      "Dart": "二等奖",
+      "Radar": "二等奖"
+    },
+    "常州大学": {
+      "Hero": "三等奖",
+      "Sapper": "二等奖",
+      "Infantry": "三等奖",
+      "Airplane": "一等奖",
+      "Guard": "三等奖",
+      "Dart": "二等奖",
+      "Radar": "三等奖"
+    },
+    "广东工业大学": {
+      "Hero": "一等奖",
+      "Sapper": "二等奖",
+      "Infantry": "三等奖",
+      "Airplane": "二等奖",
+      "Guard": "一等奖",
+      "Dart": "二等奖",
+      "Radar": "三等奖"
+    },
+    "广州城市理工学院": {
+      "Hero": "三等奖",
+      "Sapper": "二等奖",
+      "Infantry": "三等奖",
+      "Airplane": "一等奖",
+      "Guard": "三等奖",
+      "Dart": "一等奖",
+      "Radar": "三等奖"
+    },
+    "成都大学": {
+      "Hero": "三等奖",
+      "Sapper": "三等奖",
+      "Infantry": "三等奖",
+      "Guard": "三等奖",
+      "Dart": "三等奖",
+      "Radar": "三等奖"
+    },
+    "杭州电子科技大学": {
+      "Hero": "三等奖",
+      "Sapper": "三等奖",
+      "Infantry": "三等奖",
+      "Airplane": "一等奖",
+      "Guard": "三等奖",
+      "Dart": "三等奖",
+      "Radar": "二等奖"
+    },
+    "桂林信息科技学院": {
+      "Hero": "二等奖",
+      "Sapper": "二等奖",
+      "Infantry": "二等奖",
+      "Airplane": "三等奖",
+      "Guard": "三等奖",
+      "Dart": "三等奖",
+      "Radar": "二等奖"
+    },
+    "桂林理工大学": {
+      "Hero": "三等奖",
+      "Sapper": "三等奖",
+      "Infantry": "三等奖",
+      "Airplane": "三等奖",
+      "Guard": "二等奖",
+      "Dart": "二等奖"
+    },
+    "桂林电子科技大学": {
+      "Hero": "二等奖",
+      "Sapper": "二等奖",
+      "Infantry": "二等奖",
+      "Airplane": "一等奖",
+      "Guard": "一等奖",
+      "Dart": "一等奖",
+      "Radar": "二等奖"
+    },
+    "桂林电子科技大学北海校区": {
+      "Hero": "三等奖",
+      "Sapper": "三等奖",
+      "Infantry": "二等奖",
+      "Guard": "二等奖",
+      "Dart": "二等奖"
+    },
+    "武汉工程大学": {
+      "Hero": "二等奖",
+      "Sapper": "一等奖",
+      "Infantry": "一等奖",
+      "Airplane": "二等奖",
+      "Guard": "三等奖",
+      "Dart": "三等奖",
+      "Radar": "三等奖"
+    },
+    "沈阳理工大学": {
+      "Hero": "三等奖",
+      "Sapper": "三等奖",
+      "Infantry": "三等奖",
+      "Guard": "三等奖",
+      "Dart": "三等奖"
+    },
+    "沈阳航空航天大学": {
+      "Hero": "二等奖",
+      "Sapper": "二等奖",
+      "Infantry": "三等奖",
+      "Airplane": "三等奖",
+      "Guard": "三等奖",
+      "Dart": "二等奖",
+      "Radar": "三等奖"
+    },
+    "河北工业大学": {
+      "Hero": "三等奖",
+      "Sapper": "三等奖",
+      "Infantry": "二等奖",
+      "Airplane": "三等奖",
+      "Guard": "三等奖",
+      "Dart": "三等奖",
+      "Radar": "三等奖"
+    },
+    "河北科技大学": {
+      "Hero": "三等奖",
+      "Sapper": "三等奖",
+      "Infantry": "三等奖",
+      "Airplane": "三等奖",
+      "Guard": "三等奖",
+      "Dart": "三等奖"
+    },
+    "浙江大学": {
+      "Hero": "二等奖",
+      "Sapper": "三等奖",
+      "Infantry": "三等奖",
+      "Airplane": "一等奖",
+      "Guard": "三等奖",
+      "Dart": "一等奖",
+      "Radar": "三等奖"
+    },
+    "浙江纺织服装职业技术学院": {
+      "Hero": "二等奖",
+      "Sapper": "一等奖",
+      "Infantry": "二等奖",
+      "Airplane": "三等奖",
+      "Guard": "一等奖",
+      "Radar": "三等奖"
+    },
+    "深圳大学": {
+      "Hero": "一等奖",
+      "Sapper": "一等奖",
+      "Infantry": "一等奖",
+      "Airplane": "一等奖",
+      "Guard": "一等奖",
+      "Dart": "一等奖",
+      "Radar": "二等奖"
+    },
+    "深圳技术大学": {
+      "Hero": "三等奖",
+      "Sapper": "三等奖",
+      "Infantry": "二等奖",
+      "Airplane": "二等奖",
+      "Guard": "二等奖",
+      "Dart": "三等奖",
+      "Radar": "一等奖"
+    },
+    "深圳职业技术大学": {
+      "Hero": "二等奖",
+      "Sapper": "三等奖",
+      "Infantry": "三等奖",
+      "Airplane": "三等奖",
+      "Guard": "三等奖",
+      "Dart": "二等奖",
+      "Radar": "三等奖"
+    },
+    "湖南大学": {
+      "Hero": "三等奖",
+      "Sapper": "三等奖",
+      "Infantry": "一等奖",
+      "Airplane": "三等奖",
+      "Guard": "一等奖",
+      "Dart": "三等奖",
+      "Radar": "三等奖"
+    },
+    "湘潭大学": {
+      "Hero": "三等奖",
+      "Sapper": "三等奖",
+      "Infantry": "二等奖",
+      "Guard": "三等奖",
+      "Dart": "三等奖",
+      "Radar": "三等奖"
+    },
+    "燕山大学": {
+      "Hero": "三等奖",
+      "Sapper": "三等奖",
+      "Infantry": "三等奖",
+      "Airplane": "三等奖",
+      "Guard": "三等奖",
+      "Dart": "三等奖",
+      "Radar": "一等奖"
+    },
+    "电子科技大学中山学院": {
+      "Hero": "一等奖",
+      "Sapper": "一等奖",
+      "Infantry": "一等奖",
+      "Airplane": "二等奖",
+      "Guard": "二等奖",
+      "Dart": "三等奖",
+      "Radar": "三等奖"
+    },
+    "福建师范大学": {
+      "Hero": "三等奖",
+      "Sapper": "三等奖",
+      "Infantry": "三等奖",
+      "Airplane": "二等奖",
+      "Guard": "三等奖",
+      "Dart": "三等奖",
+      "Radar": "二等奖"
+    },
+    "福建理工大学": {
+      "Hero": "三等奖",
+      "Sapper": "三等奖",
+      "Infantry": "三等奖",
+      "Airplane": "二等奖",
+      "Guard": "三等奖",
+      "Dart": "三等奖",
+      "Radar": "三等奖"
+    },
+    "西交利物浦大学": {
+      "Hero": "二等奖",
+      "Sapper": "二等奖",
+      "Infantry": "三等奖",
+      "Guard": "三等奖",
+      "Radar": "三等奖"
+    },
+    "西北工业大学": {
+      "Hero": "二等奖",
+      "Sapper": "三等奖",
+      "Infantry": "三等奖",
+      "Airplane": "三等奖",
+      "Guard": "二等奖",
+      "Dart": "一等奖",
+      "Radar": "三等奖"
+    },
+    "西南交通大学": {
+      "Hero": "二等奖",
+      "Sapper": "二等奖",
+      "Infantry": "一等奖",
+      "Airplane": "三等奖",
+      "Guard": "二等奖",
+      "Dart": "二等奖",
+      "Radar": "一等奖"
+    },
+    "西南石油大学": {
+      "Hero": "三等奖",
+      "Sapper": "三等奖",
+      "Infantry": "三等奖",
+      "Airplane": "三等奖",
+      "Guard": "三等奖",
+      "Dart": "一等奖",
+      "Radar": "三等奖"
+    },
+    "西安交通大学": {
+      "Hero": "一等奖",
+      "Sapper": "一等奖",
+      "Infantry": "一等奖",
+      "Airplane": "二等奖",
+      "Guard": "二等奖",
+      "Dart": "一等奖",
+      "Radar": "三等奖"
+    },
+    "西安理工大学": {
+      "Hero": "三等奖",
+      "Sapper": "三等奖",
+      "Infantry": "三等奖",
+      "Airplane": "三等奖",
+      "Guard": "三等奖",
+      "Radar": "三等奖"
+    },
+    "西安电子科技大学": {
+      "Hero": "一等奖",
+      "Sapper": "三等奖",
+      "Infantry": "二等奖",
+      "Airplane": "三等奖",
+      "Guard": "三等奖",
+      "Dart": "二等奖",
+      "Radar": "二等奖"
+    },
+    "辽宁科技大学": {
+      "Hero": "三等奖",
+      "Sapper": "三等奖",
+      "Infantry": "三等奖",
+      "Airplane": "三等奖",
+      "Guard": "三等奖",
+      "Dart": "三等奖",
+      "Radar": "一等奖"
+    },
+    "重庆三峡学院": {
+      "Hero": "三等奖",
+      "Sapper": "三等奖",
+      "Infantry": "二等奖",
+      "Guard": "三等奖",
+      "Dart": "三等奖"
+    },
+    "重庆大学": {
+      "Hero": "三等奖",
+      "Sapper": "三等奖",
+      "Infantry": "三等奖",
+      "Airplane": "二等奖",
+      "Guard": "三等奖",
+      "Dart": "二等奖",
+      "Radar": "二等奖"
+    },
+    "长安大学": {
+      "Hero": "三等奖",
+      "Sapper": "三等奖",
+      "Infantry": "三等奖",
+      "Guard": "三等奖",
+      "Radar": "三等奖"
+    },
+    "陆军勤务学院": {
+      "Hero": "三等奖",
+      "Sapper": "三等奖",
+      "Infantry": "三等奖",
+      "Airplane": "三等奖",
+      "Guard": "三等奖",
+      "Dart": "三等奖"
+    },
+    "青岛大学": {
+      "Hero": "三等奖",
+      "Sapper": "三等奖",
+      "Infantry": "三等奖",
+      "Airplane": "三等奖",
+      "Guard": "三等奖",
+      "Dart": "三等奖"
+    },
+    "首都师范大学": {
+      "Hero": "三等奖",
+      "Sapper": "一等奖",
+      "Infantry": "一等奖",
+      "Airplane": "三等奖",
+      "Guard": "一等奖",
+      "Dart": "二等奖",
+      "Radar": "三等奖"
+    },
+    "齐鲁工业大学": {
+      "Hero": "三等奖",
+      "Sapper": "三等奖",
+      "Infantry": "二等奖",
+      "Airplane": "三等奖",
+      "Guard": "三等奖",
+      "Dart": "二等奖"
+    }
+  }
+}
