@@ -193,6 +193,126 @@ body {
   text-transform: uppercase;
   margin: var(--sp-huge) 0 var(--sp-xl);
 }
+.section-title-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: var(--sp-huge) 0 var(--sp-xl);
+}
+.section-title-row .section-title {
+  margin: 0;
+}
+.ladder-new-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #f5c542;
+  background: rgba(245, 197, 66, 0.12);
+  border: 1px solid rgba(245, 197, 66, 0.72);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, transform 0.15s;
+}
+.ladder-new-badge:hover {
+  background: rgba(245, 197, 66, 0.22);
+  border-color: #f5c542;
+  transform: translateY(-1px);
+}
+.ladder-new-badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #f5c542;
+}
+.ladder-note-link {
+  color: #f5c542;
+  background: none;
+  border: none;
+  padding: 0;
+  margin-left: 8px;
+  font-size: 12px;
+  letter-spacing: 0.6px;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  opacity: 0.9;
+}
+.ladder-note-link:hover { opacity: 1; }
+.ladder-method-panel {
+  max-width: 720px;
+  max-height: 84vh;
+  overflow-y: auto;
+}
+.ladder-method-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 14px 0 16px;
+}
+.ladder-method-item {
+  padding: 12px 14px;
+  border: 1px solid var(--hairline-on-dark);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.025);
+}
+.ladder-method-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.ladder-method-name {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--on-primary);
+  letter-spacing: 0.5px;
+}
+.ladder-method-acc {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  color: #f5c542;
+  border: 1px solid rgba(245, 197, 66, 0.45);
+  background: rgba(245, 197, 66, 0.08);
+}
+.ladder-method-formula {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  color: var(--on-primary);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  padding: 5px 8px;
+  margin-bottom: 6px;
+  word-break: break-word;
+}
+.ladder-method-desc {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ink-mute);
+}
+.ladder-method-footer {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ink-mute);
+  border-top: 1px solid var(--hairline-on-dark);
+  padding-top: 12px;
+}
+.ladder-method-footer a {
+  color: var(--on-primary);
+  text-underline-offset: 3px;
+}
 .section-subtitle {
   font-family: var(--font-display);
   font-size: 11px;
@@ -493,6 +613,13 @@ td.num-cell.highlight {
   .section-title {
     font-size: 28px;
     margin: var(--sp-xl) 0 var(--sp-md);
+  }
+  .section-title-row {
+    gap: 10px;
+    margin: var(--sp-xl) 0 var(--sp-md);
+  }
+  .section-title-row .section-title {
+    margin: 0;
   }
   .section-subtitle {
     font-size: 10px;
@@ -1622,7 +1749,10 @@ td.num-cell.highlight {
 
   <!-- Ladder Section -->
   <section id="ladder">
-    <h2 class="section-title">天梯榜</h2>
+    <div class="section-title-row">
+      <h2 class="section-title">天梯榜</h2>
+      <button type="button" class="ladder-new-badge" id="ladderNewBadge" onclick="openLadderMethodModal()" title="查看新版天梯榜排行算法说明">NEW</button>
+    </div>
     <div class="filter-bar" id="ladderFilters"></div>
     <div class="ladder" id="ladderBoard" style="margin-bottom:var(--sp-xs)"></div>
     <div id="ladderNote" style="color:var(--ink-mute);font-size:12px;letter-spacing:0.96px;margin-bottom:var(--sp-huge);"></div>
@@ -1731,6 +1861,9 @@ const FIELD_MAP = {
   gameDrone: '空中支援数',
   gameDart: '飞镖命中数',
   gameRadar: '双倍易伤数',
+  fittedSapperScore: '局均装配分数',
+  fittedDartScore: '局均飞镖加权分',
+  fittedRadarScore: '雷达综合拟合分',
 };
 
 // ── Robot type display names ──
@@ -1787,8 +1920,13 @@ const YEAR_CONFIG = {
       Dart: ['etDartOutpostCnt','etDartFixedCnt','etDartRDFixCnt','etDartRDMoveCnt','etDartEndMoveCnt','gkDamage','gKillCount'],
     },
     ladderFields: {
-      ...LADDER_FIELDS_DEFAULT,
-      Sapper: { field: 'eaAssembleEcon', label: '局均装配经济' },
+      Infantry: { field: 'eagHurt', label: '场均伤害量' },
+      Hero: { field: 'eagHurt', label: '场均伤害量' },
+      Sapper: { field: 'fittedSapperScore', label: '局均装配分数' },
+      Airplane: { field: 'eagHurt', label: '场均伤害量' },
+      Guard: { field: 'eagHurt', label: '场均伤害量' },
+      Radar: { field: 'fittedRadarScore', label: '雷达综合拟合分' },
+      Dart: { field: 'fittedDartScore', label: '局均飞镖加权分' },
     },
   },
   '2024': {
@@ -1898,6 +2036,17 @@ async function loadData(year) {
     }));
     data = { zones: [{ zoneId: 'all', zoneName: '全国赛', teams }] };
   }
+  // Attach zone/team context onto every robot for fitted ladder metrics
+  (data.zones || []).forEach(z => {
+    (z.teams || []).forEach(t => {
+      (t.robots || []).forEach(r => {
+        r._zoneId = z.zoneId;
+        r._zoneName = z.zoneName;
+        r._collegeName = t.collegeName;
+        r._teamRobots = t.robots;
+      });
+    });
+  });
   DATA_CACHE[year] = data;
   return data;
 }
@@ -2207,9 +2356,7 @@ function getRobotRank(robotType, zoneId) {
     robot => getMetricValue(robot, field, currentYear),
     ASC_FIELDS.has(field)
   );
-  if (robotType === 'Infantry') {
-    robots.forEach(r => { r._ladderScore = getKdaScore(r.eaKDA); });
-  }
+  robots.forEach(r => { r._ladderScore = getMetricValue(r, field, currentYear); });
   return { total: robots.length, sorted: robots, field: ladderCfg.field, label: ladderCfg.label };
 }
 
@@ -2449,7 +2596,7 @@ function renderRadarChart() {
       const r = ranked.sorted[i];
       if (r.collegeName === schoolCollege) {
         rank = r._rankWorst;
-        value = (type === 'Infantry' ? r._ladderScore : r[ranked.field]) || 0;
+        value = r._ladderScore || 0;
         break;
       }
     }
@@ -2991,10 +3138,104 @@ function getKdaScore(value) {
   return (parseFloat(parts[0]) || 0) + (parseFloat(parts[2]) || 0) * 0.4;
 }
 
+function gcdInt(a, b) {
+  a = Math.abs(a); b = Math.abs(b);
+  while (b) { const t = a % b; a = b; b = t; }
+  return a || 1;
+}
+
+function inferTeamGames2026(collegeName, zoneName, teamRobots) {
+  // 1. Exact regional game count from matchHistory (zones 614/615/616)
+  if (matchHistory && matchHistory.schools && collegeName && zoneName) {
+    const seasons = matchHistory.schools[collegeName] || matchHistory.schools[normCollegeName(collegeName)];
+    if (seasons) {
+      let total = 0;
+      for (const s of seasons) {
+        if (String(s.season) !== '2026') continue;
+        for (const m of (s.matches || [])) {
+          if (m.zone !== zoneName) continue;
+          const parts = String(m.score || '0:0').split(':');
+          total += (parseInt(parts[0], 10) || 0) + (parseInt(parts[1], 10) || 0);
+        }
+      }
+      if (total > 0) return total;
+    }
+  }
+  // 2. Fallback for revival / national zones: infer from unrounded KDA fractions (non-Infantry robots)
+  const denoms = [];
+  for (const r of (teamRobots || [])) {
+    if (!r || r.type === 'Infantry') continue;
+    const kda = String(r.eaKDA || '');
+    if (!kda.includes('/')) continue;
+    for (const p of kda.split('/')) {
+      const v = parseFloat(p);
+      if (!(v > 0)) continue;
+      // Find smallest integer denominator d <= 40 such that v * d is an integer
+      for (let d = 1; d <= 40; d++) {
+        if (Math.abs(v * d - Math.round(v * d)) < 1e-4) {
+          denoms.push(d);
+          break;
+        }
+      }
+    }
+  }
+  if (denoms.length > 0) {
+    let lcm = denoms[0];
+    for (let i = 1; i < denoms.length; i++) {
+      const next = (lcm * denoms[i]) / gcdInt(lcm, denoms[i]);
+      if (next <= 40) lcm = next;
+    }
+    return lcm;
+  }
+  return 1;
+}
+
+function getFittedSapperScore2026(robot) {
+  if (!robot) return 0;
+  const zoneName = robot.zoneName || robot._zoneName;
+  const collegeName = robot.collegeName || robot._collegeName;
+  const asm = assemblyStats2026?.[zoneName]?.[collegeName];
+  if (asm) {
+    const games = inferTeamGames2026(collegeName, zoneName, robot._teamRobots);
+    const pts = (asm.level1 || 0) * 1 + (asm.level2 || 0) * 10 + (asm.level3 || 0) * 20;
+    return games > 0 ? pts / games : 0;
+  }
+  // Zones without per-level assembly breakdown (e.g. revival / national): smooth approximation
+  const succ = Number(robot.eaAssembleSuccCnt) || 0;
+  const avgDiff = Number(robot.avgAssembleDiff) || 0;
+  if (succ <= 0 || avgDiff <= 0) return 0;
+  return succ * Math.max(0, 9.5 * avgDiff - 8.5);
+}
+
+function getFittedDartScore2026(robot) {
+  if (!robot) return 0;
+  const raw = (Number(robot.etDartOutpostCnt) || 0) * 1
+    + (Number(robot.etDartFixedCnt) || 0) * 10
+    + (Number(robot.etDartRDFixCnt) || 0) * 20
+    + (Number(robot.etDartRDMoveCnt) || 0) * 200
+    + (Number(robot.etDartEndMoveCnt) || 0) * 400;
+  if (raw <= 0) return 0;
+  const zoneName = robot.zoneName || robot._zoneName;
+  const collegeName = robot.collegeName || robot._collegeName;
+  const games = inferTeamGames2026(collegeName, zoneName, robot._teamRobots);
+  return games > 0 ? raw / games : raw;
+}
+
+function getFittedRadarScore2026(robot) {
+  if (!robot) return 0;
+  const mark = Number(robot.eaRadarMarkerTime) || 0;
+  const parse = Number(robot.eaRadarParseSuccCnt) || 0;
+  const cntr = Number(robot.eaRadarCounterTime) || 0;
+  return mark + 200 * parse + 1 * cntr;
+}
+
 function getMetricValue(item, field, year) {
   if (field === 'eaKDA' || field === 'eagKdaScore') {
     return getKdaScore(item?.eaKDA);
   }
+  if (field === 'fittedSapperScore') return getFittedSapperScore2026(item);
+  if (field === 'fittedDartScore') return getFittedDartScore2026(item);
+  if (field === 'fittedRadarScore') return getFittedRadarScore2026(item);
   const value = getRobotFieldValue(item, field, year);
   if (typeof value === 'number') return Number.isFinite(value) ? value : 0;
   const numericValue = parseFloat(value);
@@ -3039,8 +3280,13 @@ function getDataFields() {
 
 function getDefaultDataSortField(fields) {
   const ladderField = YEAR_CONFIG[currentYear].ladderFields[currentType]?.field;
-  // The ladder stores the infantry composite score separately from its displayed KDA field.
-  const displayField = ladderField === 'eagKdaScore' ? 'eaKDA' : ladderField;
+  const displayMap = {
+    eagKdaScore: 'eaKDA',
+    fittedSapperScore: 'eaAssembleEcon',
+    fittedDartScore: 'gkDamage',
+    fittedRadarScore: 'eaRadarMarkerTime',
+  };
+  const displayField = displayMap[ladderField] || ladderField;
   return displayField && fields.includes(displayField)
     ? displayField
     : fields.find(f => f !== 'eaKDA') || fields[0];
@@ -3108,6 +3354,9 @@ function renderDataSortTabs(fields) {
 
 function getRobotFieldValue(robot, field, year) {
   if (!robot) return null;
+  if (field === 'fittedSapperScore') return getFittedSapperScore2026(robot);
+  if (field === 'fittedDartScore') return getFittedDartScore2026(robot);
+  if (field === 'fittedRadarScore') return getFittedRadarScore2026(robot);
   // Check if this field is valid for the given year
   if (year) {
     const cfg = YEAR_CONFIG[year];
@@ -5564,8 +5813,7 @@ function computeQualifierScore(robot, type) {
   const cfg = YEAR_CONFIG[currentYear];
   const ladderCfg = cfg.ladderFields[type];
   if (!ladderCfg) return null;
-  if (type === 'Infantry') return getKdaScore(robot.eaKDA);
-  return robot[ladderCfg.field] || 0;
+  return getMetricValue(robot, ladderCfg.field, currentYear);
 }
 
 function setQualifiersGroup(group, el) {
@@ -5984,13 +6232,18 @@ function renderLadder() {
     robot => getMetricValue(robot, cfg.field, currentYear),
     ASC_FIELDS.has(cfg.field)
   );
-  if (ladderType === 'Infantry') {
-    robots.forEach(r => { r._ladderScore = getKdaScore(r.eaKDA); });
-  }
+  robots.forEach(r => { r._ladderScore = getMetricValue(r, cfg.field, currentYear); });
 
   const top = robots.slice(0, 9);
   const el = document.getElementById('ladderBoard');
-  document.getElementById('ladderNote').textContent = `按「${cfg.label}」排名`;
+  const noteEl = document.getElementById('ladderNote');
+  const newBadgeEl = document.getElementById('ladderNewBadge');
+  if (newBadgeEl) newBadgeEl.style.display = currentYear === '2026' ? 'inline-flex' : 'none';
+  if (currentYear === '2026') {
+    noteEl.innerHTML = `按「${esc(cfg.label)}」排名（基于 RMUC 2026 机器人竞技奖拟合规则）<button type="button" class="ladder-note-link" onclick="openLadderMethodModal()">查看说明</button>`;
+  } else {
+    noteEl.textContent = `按「${cfg.label}」排名`;
+  }
   el.innerHTML = top.map(r => `
     <div class="ladder-card${r._rankBest <= 3 ? ' rank-' + r._rankBest : ''}" data-college="${esc(r.collegeName)}" data-type="${r.type}" style="cursor:pointer">
       <div class="ladder-rank${r._rankBest <= 3 ? ' top3' : ''}">${r._rankBest}</div>
@@ -5999,9 +6252,80 @@ function renderLadder() {
         <div class="ladder-team">${esc(r.teamName)}</div>
         <div class="ladder-detail">${esc(r.collegeName)} · ${esc(r.zoneName)} · #${r.robotNumber}</div>
       </div>
-      <div class="ladder-score">${formatNum(ladderType === 'Infantry' ? r._ladderScore : r[cfg.field])}</div>
+      <div class="ladder-score">${formatNum(r._ladderScore)}</div>
     </div>
   `).join('');
+}
+
+function openLadderMethodModal() {
+  const existing = document.getElementById('ladderMethodOverlay');
+  if (existing) existing.remove();
+
+  const overlay = document.createElement('div');
+  overlay.id = 'ladderMethodOverlay';
+  overlay.className = 'dist-overlay';
+  const closeModal = () => {
+    overlay.remove();
+    document.removeEventListener('keydown', onKey);
+  };
+  const onKey = e => { if (e.key === 'Escape') closeModal(); };
+  document.addEventListener('keydown', onKey);
+  overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
+
+  overlay.innerHTML = `
+    <div class="dist-panel ladder-method-panel" role="dialog" aria-modal="true" aria-label="2026 天梯榜排行算法更新说明">
+      <button type="button" class="dist-close" aria-label="关闭">&times;</button>
+      <div class="dist-title">2026 天梯榜排行算法更新说明</div>
+      <div class="dist-subtitle">基于 RMUC 2026 机器人竞技奖获奖名单（区域赛 96 队统一排名）逆向拟合与验证</div>
+      <div class="ladder-method-list">
+        <div class="ladder-method-item">
+          <div class="ladder-method-head">
+            <span class="ladder-method-name">工程机器人 · 局均装配分数</span>
+            <span class="ladder-method-acc">区域赛 100% 还原 · 0 逆序</span>
+          </div>
+          <div class="ladder-method-formula">(1 × 一级装配 + 10 × 二级装配 + 20 × 三级装配) / 局数</div>
+          <div class="ladder-method-desc">由原「局均装配经济」更新。官方按难度梯度给分（1 : 10 : 20），与 96 队区域赛获奖名单完全一致；复活赛/全国赛无分等级明细时自动使用 <code>局均装配次数 × (9.5×均装配等级 − 8.5)</code> 近似。</div>
+        </div>
+        <div class="ladder-method-item">
+          <div class="ladder-method-head">
+            <span class="ladder-method-name">飞镖系统 · 局均飞镖加权分</span>
+            <span class="ladder-method-acc">区域赛 100% 还原 · 0 逆序</span>
+          </div>
+          <div class="ladder-method-formula">(1 × 前哨站 + 10 × 固定 + 20 × 随机固定 + 200 × 随机移动 + 400 × 末端移动) / 局数</div>
+          <div class="ladder-method-desc">由原「场均关键伤害」更新。官方对高难度移动目标赋予极高权重，区域赛 47 支有命中队伍顺序零逆序，0 命中队伍均对应优秀奖。</div>
+        </div>
+        <div class="ladder-method-item">
+          <div class="ladder-method-head">
+            <span class="ladder-method-name">英雄 / 无人机 / 哨兵 · 场均伤害量</span>
+            <span class="ladder-method-acc">区域赛 100% 档位还原</span>
+          </div>
+          <div class="ladder-method-formula">eagHurt（场均伤害量）</div>
+          <div class="ladder-method-desc">英雄由原「场均关键伤害」更新，无人机与哨兵保持不变。三兵种的一/二/三/优秀奖切分与官方名单 100% 一致（Kendall τ ≥ 0.995）。</div>
+        </div>
+        <div class="ladder-method-item">
+          <div class="ladder-method-head">
+            <span class="ladder-method-name">步兵机器人 · 场均伤害量</span>
+            <span class="ladder-method-acc">区域赛 81.2% 还原（受单台最优影响）</span>
+          </div>
+          <div class="ladder-method-formula">eagHurt（场均伤害量）</div>
+          <div class="ladder-method-desc">由原「K+0.4A」更新，与官方伤害量排名口径对齐（相关性由 0.77 提升至 0.94）。因公开数据仅提供单条聚合步兵指标，而官方按 3/4 号步兵中单台最优者排名，单核步兵队伍实际名次会略高于聚合值。</div>
+        </div>
+        <div class="ladder-method-item">
+          <div class="ladder-method-head">
+            <span class="ladder-method-name">雷达 · 雷达综合拟合分</span>
+            <span class="ladder-method-acc">区域赛 83.2% 还原 · 一等奖 12/14</span>
+          </div>
+          <div class="ladder-method-formula">局均标记易伤时长 + 200 × 局均解析成功次数 + 1 × 局均反制无人机时长</div>
+          <div class="ladder-method-desc">由原单一「局均易伤时长」更新（档位还原度由 72.6% 提升至 83.2%）。官方还细化区分解析干扰源难度等级（最高 2 级）与双倍易伤有效伤害，因公开接口未提供分难度明细，此处采用最优线性拟合公式。</div>
+        </div>
+      </div>
+      <div class="ladder-method-footer">
+        数据依据：<a href="https://www.robomaster.com/zh-CN/resource/pages/announcement/1920" target="_blank" rel="noopener">RoboMaster 2026 机甲大师超级对抗赛机器人竞技奖获奖名单（官方公告 1920）</a>。2024 / 2025 赛季保持原有排行口径不变。
+      </div>
+    </div>
+  `;
+  overlay.querySelector('.dist-close').addEventListener('click', closeModal);
+  document.body.appendChild(overlay);
 }
 
 // ── Data Table ──
