@@ -2,16 +2,26 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" type="image/svg+xml" href="static/rm-ladder-favicon.svg">
 <title>RM Ladder — RoboMaster 天梯榜</title>
-<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<script
+  src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"
+  integrity="sha384-o5uz97et3bErHvpKfD4Jz4n0JfhJDWABFuF4NP+iEEDxE1VwMWJ19QGR0lqFZnr6"
+  crossorigin="anonymous"
+  referrerpolicy="no-referrer"
+></script>
 <style>
 /* ── Reset ── */
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
 /* ── Design Tokens (from DESIGN.md) ── */
 :root {
+  color-scheme: dark;
+  accent-color: #ffffff;
+  interpolate-size: allow-keywords;
+  --target-size: 24px;
   --canvas-night: #000000;
   --canvas-night-soft: #0a0a0a;
   --canvas-light: #ffffff;
@@ -21,8 +31,9 @@
   --on-primary: #ffffff;
   --on-primary-mute: #f0f0fa;
   --ink: #000000;
-  --ink-mute: #5a5a5f;
+  --ink-mute: #8e8e98;
   --accent: #e8e8e8;
+  scrollbar-color: #5a5a63 #0a0a0a;
 
   --font-display: 'D-DIN-Bold', 'Arial Narrow', Arial, Verdana, sans-serif;
   --font-body: 'D-DIN', Arial, Verdana, sans-serif;
@@ -42,7 +53,10 @@
 }
 
 /* ── Base ── */
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(88px + env(safe-area-inset-top, 0px));
+}
 body {
   background: var(--canvas-night);
   color: var(--on-primary);
@@ -50,14 +64,38 @@ body {
   font-size: 16px;
   line-height: 1.5;
   letter-spacing: 0.32px;
+  overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
+}
+::selection {
+  background: rgba(255, 255, 255, 0.24);
+  color: var(--on-primary);
+}
+h1, h2, h3 { text-wrap: balance; }
+p, .ladder-method-desc { text-wrap: pretty; }
+:where(a, button, input, select, [tabindex="0"]):focus-visible {
+  outline: 2px solid var(--on-primary);
+  outline-offset: 2px;
+}
+@media (pointer: coarse) {
+  :root { --target-size: 44px; }
+  .pill, .ladder-new-badge, .nav-toggle, .dist-close, .compare-reorder, .compare-remove, .share-link-btn {
+    min-block-size: var(--target-size);
+    min-inline-size: var(--target-size);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .sub-pills, .pill, .ladder-card, .school-card, .ladder-new-badge {
+    transition: none !important;
+  }
 }
 
 /* ── Nav ── */
 .nav {
   position: fixed; top: 0; left: 0; right: 0; z-index: 100;
   display: flex; align-items: center; justify-content: space-between;
-  padding: var(--sp-xl) var(--sp-xxl);
+  padding: max(var(--sp-xl), env(safe-area-inset-top, 0px)) max(var(--sp-xxl), env(safe-area-inset-right, 0px)) var(--sp-xl) max(var(--sp-xxl), env(safe-area-inset-left, 0px));
   background: rgba(0,0,0,0.85);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--hairline-on-dark);
@@ -75,8 +113,9 @@ body {
   width: 36px;
   height: 36px;
 }
-.nav-links { display: flex; gap: var(--sp-xl); }
+.nav-links { display: flex; gap: var(--sp-xl); align-items: center; }
 .nav-links a {
+  position: relative;
   color: var(--on-primary);
   text-decoration: none;
   font-family: var(--font-body);
@@ -84,10 +123,20 @@ body {
   font-weight: 700;
   letter-spacing: 1.17px;
   text-transform: uppercase;
-  opacity: 0.7;
+  opacity: 0.72;
+  padding: 6px 0;
   transition: opacity 0.2s;
 }
-.nav-links a:hover, .nav-links a.active { opacity: 1; }
+.nav-links a:hover, .nav-links a.active, .nav-links a[aria-current="page"] { opacity: 1; }
+.nav-links a.active::after, .nav-links a[aria-current="page"]::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--on-primary);
+}
 .nav-toggle { display: none; }
 
 /* ── Hero ── */
@@ -170,16 +219,28 @@ body {
   color: var(--ink);
 }
 .sub-pills {
-  max-height: 0;
+  display: flex;
+  flex-wrap: wrap;
+  block-size: 0;
   overflow: hidden;
   gap: var(--sp-xxs);
   margin-left: 58px;
   margin-top: 0;
-  transition: max-height 0.3s ease, margin-top 0.3s ease;
+  transition: block-size 0.3s ease, margin-top 0.3s ease;
 }
 .sub-pills.show {
-  max-height: 60px;
+  block-size: auto;
   margin-top: var(--sp-xs);
+}
+@supports not (interpolate-size: allow-keywords) {
+  .sub-pills {
+    block-size: auto;
+    max-height: 0;
+    transition: max-height 0.3s ease, margin-top 0.3s ease;
+  }
+  .sub-pills.show {
+    max-height: 160px;
+  }
 }
 .zone-filter { flex-basis: 100%; }
 
@@ -666,28 +727,45 @@ td.num-cell.highlight {
   /* School detail pages */
   #schoolDetail { padding-top: 80px !important; }
   #compareSection { padding-top: 80px !important; }
+  #qualifiers { padding-top: 80px !important; }
   .school-header { gap: var(--sp-sm); }
   .school-logo { width: 48px; height: 48px; }
 
   /* Compare slots */
   .compare-slot {
     flex-direction: column;
-    align-items: flex-start;
-    gap: var(--sp-xxs);
-    padding: var(--sp-sm) 0;
+    align-items: stretch;
+    gap: var(--sp-xs);
+    padding: var(--sp-sm);
     border-bottom: 1px solid var(--hairline-on-dark);
     margin-bottom: var(--sp-xs);
   }
   .compare-select {
     width: 100% !important;
     min-width: 0 !important;
-    padding: 6px 10px;
-    font-size: 12px;
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+  .compare-slot-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--sp-xs);
+    width: 100%;
   }
   .compare-reorder,
   .compare-remove {
-    align-self: flex-end;
-    margin-top: -36px;
+    margin-top: 0;
+  }
+  .nav-links a.active::after, .nav-links a[aria-current="page"]::after {
+    left: 0;
+    right: auto;
+    top: 8px;
+    bottom: 8px;
+    width: 3px;
+    height: auto;
+  }
+  .nav-links a.active, .nav-links a[aria-current="page"] {
+    padding-left: 12px;
   }
 
   /* Match history */
@@ -1332,6 +1410,76 @@ td.num-cell.highlight {
   border-color: var(--on-primary);
   background: rgba(255,255,255,0.04);
 }
+.compare-slot-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.share-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: var(--on-primary);
+  background: transparent;
+  border: 1px solid var(--hairline-on-dark);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, color 0.2s;
+  white-space: nowrap;
+}
+.share-link-btn:hover {
+  border-color: var(--on-primary);
+  background: rgba(255, 255, 255, 0.06);
+}
+.share-link-btn.copied {
+  border-color: #2ecc71;
+  color: #2ecc71;
+}
+.page-action-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-sm);
+  flex-wrap: wrap;
+  margin-bottom: var(--sp-xl);
+}
+dialog.rm-dialog {
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--hairline-on-dark);
+  border-radius: var(--radius-sm);
+  background: var(--canvas-night-soft);
+  color: var(--on-primary);
+  max-width: min(640px, 92dvw);
+  width: 92dvw;
+  max-height: 86dvh;
+  overflow: auto;
+}
+dialog.rm-dialog.ladder-method-dialog {
+  max-width: min(720px, 92dvw);
+}
+dialog.rm-dialog:modal {
+  overscroll-behavior: contain;
+}
+dialog.rm-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(6px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+dialog.rm-dialog .dist-panel {
+  border: none;
+  border-radius: 0;
+  max-width: none;
+  width: 100%;
+  max-height: none;
+  overflow: visible;
+}
 .dist-overlay {
   position: fixed;
   inset: 0;
@@ -1720,13 +1868,13 @@ td.num-cell.highlight {
 </div>
 
 <!-- Nav -->
-<nav class="nav">
-  <a href="#" class="nav-logo" aria-label="RM Ladder"><img src="static/rm-ladder-logo.svg" alt=""></a>
-  <button class="nav-toggle" onclick="toggleNav()" aria-label="菜单">
-    <span></span><span></span><span></span>
+<nav class="nav" aria-label="主导航">
+  <a href="#ladder" class="nav-logo" aria-label="RM Ladder 首页"><img src="static/rm-ladder-logo.svg" alt=""></a>
+  <button type="button" class="nav-toggle" id="navToggleBtn" onclick="toggleNav()" aria-label="展开或收起菜单" aria-controls="navLinks" aria-expanded="false">
+    <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
   </button>
-  <div class="nav-links">
-    <a href="#ladder" class="active">天梯榜</a>
+  <div class="nav-links" id="navLinks">
+    <a href="#ladder" class="active" aria-current="page">天梯榜</a>
     <a href="#data">数据查询</a>
     <a href="#compare">数据对比</a>
     <a href="#qualifiers">晋级名单</a>
@@ -1766,7 +1914,7 @@ td.num-cell.highlight {
     </div>
     <div class="filter-bar" id="dataFilters"></div>
     <div id="dataSortTabs" class="data-sort-tabs"></div>
-    <div class="table-wrap">
+    <div class="table-wrap" tabindex="0" role="region" aria-label="机器人数据表">
       <table>
         <thead id="tableHead"></thead>
         <tbody id="tableBody"></tbody>
@@ -1785,7 +1933,10 @@ td.num-cell.highlight {
     </div>
     <!-- 详情页 -->
     <div id="schoolDetailPage" style="display:none">
-      <a href="#school" class="pill" style="margin-bottom:var(--sp-xl);display:inline-flex;align-items:center;gap:8px;text-decoration:none">← 返回检索</a>
+      <div class="page-action-bar">
+        <a href="#school" class="pill" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none">← 返回检索</a>
+        <button type="button" class="share-link-btn" onclick="copyCurrentPageLink(this)">分享链接</button>
+      </div>
       <div id="schoolHeader"></div>
       <div id="historyChartWrap" style="display:none;margin-bottom:var(--sp-xl)"></div>
       <div id="schoolZoneFilter"></div>
@@ -1798,7 +1949,10 @@ td.num-cell.highlight {
 
   <!-- Compare Section -->
   <section id="compareSection" style="display:none;padding-top:120px">
-    <h2 class="section-title">数据对比</h2>
+    <div class="section-title-row" style="justify-content:space-between;flex-wrap:wrap">
+      <h2 class="section-title">数据对比</h2>
+      <button type="button" class="share-link-btn" onclick="copyCurrentPageLink(this)">分享对比链接</button>
+    </div>
     <div id="compareSlots"></div>
     <div id="compareAddBtn" style="margin:var(--sp-md) 0">
       <button class="pill" onclick="addCompareSlot()">+ 添加对比项</button>
@@ -1997,10 +2151,8 @@ function wait(ms) {
 async function fetchJsonWithRetry(url, { retries = 3, timeoutMs = 12000 } = {}) {
   let lastError;
   for (let attempt = 0; attempt <= retries; attempt++) {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), timeoutMs);
     try {
-      const response = await fetch(url, { signal: controller.signal });
+      const response = await fetch(url, { signal: AbortSignal.timeout(timeoutMs) });
       if (!response.ok) {
         const error = new Error(`HTTP ${response.status} while loading ${url}`);
         error.status = response.status;
@@ -2012,8 +2164,6 @@ async function fetchJsonWithRetry(url, { retries = 3, timeoutMs = 12000 } = {}) 
       const isPermanentHttpError = error.status >= 400 && error.status < 500 && error.status !== 429;
       if (attempt >= retries || isPermanentHttpError) break;
       await wait(350 * 2 ** attempt);
-    } finally {
-      clearTimeout(timeout);
     }
   }
   throw lastError;
@@ -2175,14 +2325,187 @@ async function loadMatchHistory() {
   return matchHistory;
 }
 
-// ── Hash Router ──
+// ── Hash Router & Shareable URL Helpers ──
+let _lastRouteBase = '';
+
+function safeParamValue(val) {
+  if (!val) return '';
+  // Guard against double-encoded shared URLs (e.g. %25E4%25B8%259C) without corrupting normal strings
+  if (/%[0-9A-Fa-f]{2}/.test(val)) {
+    try { return decodeURIComponent(val); } catch (e) { return val; }
+  }
+  return val;
+}
+
+function parseRouteLocation() {
+  const rawHash = window.location.hash || '';
+  const searchParams = new URLSearchParams(window.location.search || '');
+  let route = '#ladder';
+  let params = new URLSearchParams();
+
+  if (rawHash && rawHash !== '#') {
+    const qIdx = rawHash.indexOf('?');
+    route = qIdx >= 0 ? rawHash.slice(0, qIdx) : rawHash;
+    if (qIdx >= 0) {
+      params = new URLSearchParams(rawHash.slice(qIdx + 1));
+    }
+  } else if (searchParams.has('college')) {
+    route = '#school';
+  } else if (searchParams.has('slots')) {
+    route = '#compare';
+  }
+
+  // Merge missing app params from window.location.search (for links shared with ? instead of #...?)
+  for (const key of ['college', 'type', 'year', 'zone', 'tab', 'q', 'slots', 'stage', 'group']) {
+    if (!params.has(key) && searchParams.has(key)) {
+      params.set(key, searchParams.get(key));
+    }
+  }
+
+  const validRoutes = new Set(['#ladder', '#data', '#school', '#compare', '#qualifiers']);
+  if (!validRoutes.has(route)) route = '#ladder';
+  return { route, params };
+}
+
+function syncUrl(hash) {
+  if (!hash || window.location.hash === hash) return;
+  try {
+    history.replaceState(null, '', hash);
+  } catch (e) {
+    // Fallback ignored for file:// restricted contexts
+  }
+}
+
+function syncSchoolUrl() {
+  if (!schoolCollege) return;
+  const params = new URLSearchParams();
+  params.set('college', schoolCollege);
+  if (schoolType && TYPE_NAMES[schoolType]) params.set('type', schoolType);
+  if (currentYear) params.set('year', currentYear);
+  if (schoolZone && schoolZone !== 'all') params.set('zone', schoolZone);
+  if (currentHistoryTab && currentHistoryTab !== 'score') params.set('tab', currentHistoryTab);
+  syncUrl('#school?' + params.toString());
+}
+
+function syncMainUrl(base) {
+  const isData = base === '#data';
+  const params = new URLSearchParams();
+  if (currentYear !== '2026') params.set('year', currentYear);
+  const z = isData ? currentZone : ladderZone;
+  const t = isData ? currentType : ladderType;
+  if (z && z !== 'all') params.set('zone', z);
+  if (t && t !== 'Infantry') params.set('type', t);
+  if (isData) {
+    const q = document.getElementById('searchInput')?.value?.trim();
+    if (q) params.set('q', q);
+  }
+  const qs = params.toString();
+  syncUrl(qs ? `${base}?${qs}` : base);
+}
+
+function syncCompareUrl() {
+  if (compareSlots.length === 0) return;
+  const params = new URLSearchParams();
+  const encodedSlots = compareSlots
+    .filter(s => s.college)
+    .map(s => `${s.year}:${s.zone || s.selectionZone || ''}:${s.college}`)
+    .join(',');
+  if (encodedSlots) params.set('slots', encodedSlots);
+  if (compareType && compareType !== 'all') params.set('type', compareType);
+  if (compareStage) params.set('stage', compareStage);
+  const qs = params.toString();
+  syncUrl(qs ? '#compare?' + qs : '#compare');
+}
+
+function syncQualifiersUrl() {
+  const params = new URLSearchParams();
+  if (qualifiersGroup && qualifiersGroup !== 'national') params.set('group', qualifiersGroup);
+  if (qualifiersType && qualifiersType !== 'Infantry') params.set('type', qualifiersType);
+  const qs = params.toString();
+  syncUrl(qs ? '#qualifiers?' + qs : '#qualifiers');
+}
+
+function copyCurrentPageLink(btn) {
+  // Ensure URL reflects latest state before copying
+  const { route } = parseRouteLocation();
+  if (route === '#school' && schoolCollege) syncSchoolUrl();
+  else if (route === '#compare') syncCompareUrl();
+  else if (route === '#qualifiers') syncQualifiersUrl();
+
+  const url = window.location.href;
+  const markCopied = () => {
+    if (!btn) return;
+    const orig = btn.dataset.origText || btn.textContent;
+    btn.dataset.origText = orig;
+    btn.textContent = '已复制 ✓';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = orig;
+      btn.classList.remove('copied');
+    }, 1800);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(markCopied).catch(() => fallbackCopyText(url, markCopied));
+  } else {
+    fallbackCopyText(url, markCopied);
+  }
+}
+
+function fallbackCopyText(text, onSuccess) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand('copy');
+    if (onSuccess) onSuccess();
+  } catch (e) {}
+  ta.remove();
+}
+
+function resolveCollegeInYear(college, yearData, cfg) {
+  if (!college || !yearData) return '';
+  const hasCollege = name => (yearData.zones || []).some(z =>
+    !cfg.excludedZones.includes(z.zoneId) && (z.teams || []).some(t => t.collegeName === name)
+  );
+  if (hasCollege(college)) return college;
+  const parenNorm = college.replace(/\(/g, '（').replace(/\)/g, '）');
+  if (hasCollege(parenNorm)) return parenNorm;
+  const norm = normCollegeName(college);
+  if (hasCollege(norm)) return norm;
+  // Reverse rename lookup (e.g. old name 华北科技学院 -> 2026 应急管理大学)
+  for (const [alias, canonical] of Object.entries(COLLEGE_RENAMES)) {
+    if (canonical === norm && hasCollege(alias)) return alias;
+  }
+  return '';
+}
+
+function sanitizeZoneForYear(zoneVal, yearData, cfg) {
+  if (!zoneVal || zoneVal === 'all') return 'all';
+  if (zoneVal === 'subregional' && cfg.subRegionalIds.length > 0) return 'subregional';
+  const active = (yearData?.zones || []).filter(z => !cfg.excludedZones.includes(z.zoneId) && z.teams.length > 0 && zoneHasData(z));
+  if (active.some(z => z.zoneId === zoneVal)) return zoneVal;
+  const byName = active.find(z => z.zoneName === zoneVal);
+  if (byName) return byName.zoneId;
+  return 'all';
+}
+
 function handleRoute() {
-  const hash = window.location.hash || '#ladder';
-  // Update nav active state
-  const navBase = hash.startsWith('#school') ? '#school' : (hash === '#compare' ? '#compare' : (hash === '#qualifiers' ? '#qualifiers' : (hash === '#data' ? '#data' : '#ladder')));
+  const { route, params } = parseRouteLocation();
+  const routeChanged = route !== _lastRouteBase;
+  _lastRouteBase = route;
+
+  // Update nav active state + aria-current
   document.querySelectorAll('.nav-links a').forEach(a => {
-    a.classList.toggle('active', a.getAttribute('href') === navBase);
+    const isCurrent = a.getAttribute('href') === route;
+    a.classList.toggle('active', isCurrent);
+    if (isCurrent) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
   });
+
   const heroEl = document.querySelector('.hero');
   const statsEl = document.getElementById('statsSummary');
   const ladderEl = document.getElementById('ladder');
@@ -2191,7 +2514,7 @@ function handleRoute() {
   const compareEl = document.getElementById('compareSection');
   const qualifiersEl = document.getElementById('qualifiers');
 
-  if (hash.startsWith('#school')) {
+  if (route === '#school') {
     heroEl.style.display = 'none';
     statsEl.style.display = 'none';
     ladderEl.style.display = 'none';
@@ -2202,15 +2525,23 @@ function handleRoute() {
     disposeChart('compareRadar');
     disposeChart('compareHistory');
 
-    if (hash.includes('?')) {
-      const params = new URLSearchParams(hash.split('?')[1]);
-      schoolCollege = decodeURIComponent(params.get('college') || '');
-      schoolType = params.get('type') || '';
-      const year = params.get('year') || currentYear;
+    const rawCollege = safeParamValue(params.get('college') || '');
+    const rawType = safeParamValue(params.get('type') || '');
+    const rawZone = safeParamValue(params.get('zone') || '');
+    const rawTab = safeParamValue(params.get('tab') || '');
+    const rawYear = params.get('year') || '';
+    const year = YEAR_CONFIG[rawYear] ? rawYear : currentYear;
 
+    if (rawCollege) {
+      schoolCollege = rawCollege;
+      schoolType = TYPE_NAMES[rawType] ? rawType : '';
+      schoolZone = rawZone || '';
+      if (rawTab && HISTORY_TABS.some(t => t.key === rawTab)) {
+        currentHistoryTab = rawTab;
+      }
       if (year !== currentYear) {
         currentYear = year;
-        DATA = null;
+        DATA = DATA_CACHE[year] || null;
         const cfg = YEAR_CONFIG[year];
         if (cfg.gameStatTypes) {
           const firstType = Object.keys(cfg.gameStatTypes)[0];
@@ -2220,22 +2551,27 @@ function handleRoute() {
       showLoading();
       loadData(year).then(data => {
         DATA = data;
-        if (year !== currentYear) currentYear = year;
-        renderSchoolDetail();
+        currentYear = year;
+        // Resolve renamed college names cleanly in target year
+        const resolved = resolveCollegeInYear(schoolCollege, data, YEAR_CONFIG[year]);
+        if (resolved) schoolCollege = resolved;
+        renderSchoolDetail(Boolean(schoolType));
+        if (!schoolType) window.scrollTo({ top: 0, behavior: 'instant' });
         hideLoading();
       });
     } else {
-      // Pure #school — show page without a specific school
       schoolCollege = '';
       schoolType = '';
+      schoolZone = '';
       showLoading();
       loadData(currentYear).then(data => {
         DATA = data;
         renderSchoolDetail();
+        window.scrollTo({ top: 0, behavior: 'instant' });
         hideLoading();
       });
     }
-  } else if (hash === '#compare') {
+  } else if (route === '#compare') {
     heroEl.style.display = 'none';
     statsEl.style.display = 'none';
     ladderEl.style.display = 'none';
@@ -2246,17 +2582,45 @@ function handleRoute() {
     compareEl.style.display = 'block';
     qualifiersEl.style.display = 'none';
 
-    if (!DATA) {
-      showLoading();
-      loadData(currentYear).then(data => {
-        DATA = data;
-        renderComparePage();
-        hideLoading();
+    const slotsParam = safeParamValue(params.get('slots') || '');
+    const typeParam = safeParamValue(params.get('type') || '');
+    const stageParam = safeParamValue(params.get('stage') || '');
+    if (typeParam && (typeParam === 'all' || TYPE_NAMES[typeParam])) compareType = typeParam;
+    if (stageParam && COMPARE_STAGE_KEYS.includes(stageParam)) compareStage = stageParam;
+
+    const neededYears = new Set([currentYear]);
+    const parsedSlots = [];
+    if (slotsParam) {
+      slotsParam.split(',').slice(0, 4).forEach(part => {
+        const segs = part.split(':');
+        if (segs.length >= 3) {
+          const sy = YEAR_CONFIG[segs[0]] ? segs[0] : currentYear;
+          const sz = segs[1] || '';
+          const sc = segs.slice(2).join(':').trim();
+          if (sc) {
+            neededYears.add(sy);
+            parsedSlots.push({ year: sy, zone: sz, selectionZone: sz, college: sc });
+          }
+        }
       });
-    } else {
-      renderComparePage();
     }
-  } else if (hash === '#qualifiers') {
+
+    showLoading();
+    Promise.all([...neededYears].map(y => loadData(y))).then(() => {
+      DATA = DATA_CACHE[currentYear];
+      if (parsedSlots.length > 0) {
+        compareSlots = parsedSlots.map(s => {
+          const yd = DATA_CACHE[s.year];
+          const cfg = YEAR_CONFIG[s.year];
+          const resolvedCollege = resolveCollegeInYear(s.college, yd, cfg) || s.college;
+          return { ...s, college: resolvedCollege };
+        });
+      }
+      renderComparePage();
+      if (routeChanged) window.scrollTo({ top: 0, behavior: 'instant' });
+      hideLoading();
+    });
+  } else if (route === '#qualifiers') {
     heroEl.style.display = 'none';
     statsEl.style.display = 'none';
     ladderEl.style.display = 'none';
@@ -2265,15 +2629,30 @@ function handleRoute() {
     compareEl.style.display = 'none';
     qualifiersEl.style.display = 'block';
 
+    const groupParam = params.get('group');
+    const typeParam = params.get('type');
+    if (groupParam === 'national' || groupParam === 'revival') qualifiersGroup = groupParam;
+    if (typeParam && TYPE_NAMES[typeParam]) qualifiersType = typeParam;
+
+    // Qualifiers are 2026-specific
+    if (currentYear !== '2026') {
+      currentYear = '2026';
+      DATA = DATA_CACHE['2026'] || null;
+    }
+
+    const renderQ = () => {
+      renderQualifiers();
+      if (routeChanged) window.scrollTo({ top: 0, behavior: 'instant' });
+    };
     if (!DATA) {
       showLoading();
       loadData(currentYear).then(data => {
         DATA = data;
-        renderQualifiers();
+        renderQ();
         hideLoading();
       });
     } else {
-      renderQualifiers();
+      renderQ();
     }
   } else {
     heroEl.style.display = '';
@@ -2284,35 +2663,78 @@ function handleRoute() {
     compareEl.style.display = 'none';
     qualifiersEl.style.display = 'none';
 
+    const rawYear = params.get('year') || '';
+    const targetYear = YEAR_CONFIG[rawYear] ? rawYear : currentYear;
+    if (targetYear !== currentYear) {
+      currentYear = targetYear;
+      DATA = DATA_CACHE[targetYear] || null;
+    }
+
+    const applyMainAndRender = data => {
+      DATA = data;
+      const cfg = YEAR_CONFIG[currentYear];
+      const validTypes = cfg.gameStatTypes ? Object.keys(cfg.gameStatTypes) : Object.keys(TYPE_NAMES);
+
+      // Apply URL filters if present; otherwise validate current filters against current year
+      const paramZone = safeParamValue(params.get('zone') || '');
+      const paramType = safeParamValue(params.get('type') || '');
+      const paramQ = safeParamValue(params.get('q') || '');
+
+      if (route === '#data') {
+        if (paramZone) currentZone = sanitizeZoneForYear(paramZone, data, cfg);
+        else currentZone = sanitizeZoneForYear(currentZone, data, cfg);
+        if (paramType && validTypes.includes(paramType)) currentType = paramType;
+        else if (!validTypes.includes(currentType)) currentType = validTypes[0];
+        if (params.has('q')) {
+          const inp = document.getElementById('searchInput');
+          if (inp) inp.value = paramQ;
+        }
+      } else {
+        if (paramZone) ladderZone = sanitizeZoneForYear(paramZone, data, cfg);
+        else ladderZone = sanitizeZoneForYear(ladderZone, data, cfg);
+        if (paramType && validTypes.includes(paramType)) ladderType = paramType;
+        else if (!validTypes.includes(ladderType)) ladderType = validTypes[0];
+        // Also keep data filters valid for currentYear
+        currentZone = sanitizeZoneForYear(currentZone, data, cfg);
+        if (!validTypes.includes(currentType)) currentType = validTypes[0];
+      }
+
+      renderMainView(route);
+      if (route === '#ladder' && routeChanged) {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+    };
+
     if (!DATA) {
       showLoading();
       loadData(currentYear).then(data => {
-        DATA = data;
-        renderMainView(hash);
+        applyMainAndRender(data);
         hideLoading();
       });
     } else {
-      renderMainView(hash);
+      applyMainAndRender(DATA);
     }
   }
 }
 
-function renderMainView(hash) {
+function renderMainView(route) {
+  const heroTitle = document.getElementById('heroTitle');
+  if (heroTitle) heroTitle.innerHTML = `RoboMaster<br>${currentYear} 天梯榜`;
   renderSummary();
   renderFilters();
   renderLadder();
   renderTable();
-  const section = hash.replace('#', '');
-  if (section === 'data') {
+  if (route === '#data') {
     document.getElementById('data').scrollIntoView({ behavior: 'instant' });
   }
 }
 
-function navigateToSchool(collegeName, type, year) {
+function navigateToSchool(collegeName, type, year, zone) {
   const params = new URLSearchParams();
   params.set('college', collegeName);
   if (type) params.set('type', type);
   if (year) params.set('year', year);
+  if (zone && zone !== 'all') params.set('zone', zone);
   window.location.hash = '#school?' + params.toString();
 }
 
@@ -2407,11 +2829,29 @@ function renderSchoolSearchPage() {
   // 渲染搜索框
   document.getElementById('schoolSearchInputWrap').innerHTML = `
     <div class="school-search-glow">
-      <input id="schoolSearchInput" autocomplete="off"
-        placeholder="搜索学校..." value=""
+      <input id="schoolSearchInput" type="search" autocomplete="off"
+        placeholder="搜索学校或队名（如 东北大学 / TDT）..." value=""
+        aria-label="搜索学校或队名"
         oninput="filterSchoolGrid()">
     </div>
   `;
+
+  // Build searchable metadata (college + all historical team names)
+  window._schoolSearchMeta = colleges.map(name => {
+    const teamNames = new Set();
+    for (const y of YEAR_ORDER) {
+      const yd = DATA_CACHE[y];
+      if (!yd) continue;
+      const cfg = YEAR_CONFIG[y];
+      yd.zones.forEach(z => {
+        if (cfg.excludedZones.includes(z.zoneId)) return;
+        z.teams.forEach(t => {
+          if (t.collegeName === name && t.name) teamNames.add(t.name.toLowerCase());
+        });
+      });
+    }
+    return { name, key: (name + ' ' + [...teamNames].join(' ')).toLowerCase() };
+  });
 
   // 渲染学校卡片网格
   renderSchoolGrid(colleges);
@@ -2421,6 +2861,11 @@ function renderSchoolSearchPage() {
 function renderSchoolGrid(colleges) {
   const grid = document.getElementById('schoolSearchGrid');
   const logos = typeof collegeLogos !== 'undefined' ? collegeLogos : {};
+
+  if (colleges.length === 0) {
+    grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--ink-mute);padding:var(--sp-xl) 0">未找到匹配的战队，试试输入学校名或队名关键词</p>';
+    return;
+  }
 
   grid.innerHTML = colleges.map(name => {
     const logo = logos[name] || '';
@@ -2448,7 +2893,7 @@ function renderSchoolGrid(colleges) {
 
     return `
       <a class="school-card" href="#school?college=${encodeURIComponent(name)}&year=${bestYear}">
-        ${logo ? `<img class="school-card-logo" src="${esc(logo)}" alt="">` : ''}
+        ${logo ? `<img class="school-card-logo" src="${esc(logo)}" alt="" loading="lazy">` : ''}
         <div class="school-card-info">
           <div class="school-card-name">${esc(name)}</div>
           ${teamName ? `<div class="school-card-team">${esc(teamName)}</div>` : ''}
@@ -2461,12 +2906,13 @@ function renderSchoolGrid(colleges) {
 
 function filterSchoolGrid() {
   const input = document.getElementById('schoolSearchInput');
-  const query = input.value.toLowerCase();
-  const filtered = window._schoolSearchColleges.filter(c => c.toLowerCase().includes(query));
+  const query = (input.value || '').trim().toLowerCase();
+  const meta = window._schoolSearchMeta || [];
+  const filtered = query ? meta.filter(m => m.key.includes(query)).map(m => m.name) : window._schoolSearchColleges;
   renderSchoolGrid(filtered);
 }
 
-function renderSchoolDetail() {
+function renderSchoolDetail(scrollToType = false) {
   // Invalidate chart work from the previous school, zone, or type selection.
   schoolDetailRenderId++;
   const searchPage = document.getElementById('schoolSearchPage');
@@ -2484,9 +2930,36 @@ function renderSchoolDetail() {
   searchPage.style.display = 'none';
   detailPage.style.display = 'block';
 
-  const teams = getCollegeTeams(schoolCollege);
+  // Find available years across all cached years (also handling renamed schools)
+  const availableYears = YEAR_ORDER.filter(y => {
+    const yd = DATA_CACHE[y];
+    if (!yd) return false;
+    return Boolean(resolveCollegeInYear(schoolCollege, yd, YEAR_CONFIG[y]));
+  });
+
+  // If current year has no data for this school, auto-switch to first available year
+  let teams = getCollegeTeams(schoolCollege);
+  if (teams.length === 0 && availableYears.length > 0) {
+    const fallbackYear = availableYears[0];
+    const fallbackData = DATA_CACHE[fallbackYear];
+    const resolvedName = resolveCollegeInYear(schoolCollege, fallbackData, YEAR_CONFIG[fallbackYear]);
+    if (resolvedName) {
+      currentYear = fallbackYear;
+      DATA = fallbackData;
+      schoolCollege = resolvedName;
+      teams = getCollegeTeams(schoolCollege);
+    }
+  }
+
   if (teams.length === 0) {
-    document.getElementById('schoolHeader').innerHTML = '<p style="color:var(--ink-mute)">未找到该学校的数据</p>';
+    document.getElementById('schoolHeader').innerHTML = `<p style="color:var(--ink-mute);padding:var(--sp-xl) 0">未找到「${esc(schoolCollege)}」的数据</p>`;
+    document.getElementById('historyChartWrap').style.display = 'none';
+    document.getElementById('schoolZoneFilter').replaceChildren();
+    disposeChart('schoolRadar');
+    document.getElementById('schoolRadarWrap').replaceChildren();
+    document.getElementById('radarHint').style.display = 'none';
+    document.getElementById('schoolTypeFilter').style.display = 'none';
+    document.getElementById('schoolTypeDetail').style.display = 'none';
     return;
   }
 
@@ -2510,19 +2983,6 @@ function renderSchoolDetail() {
     schoolZone = teams[0].zoneId;
   }
 
-  // Year + Zone filter bar (same style as main page)
-  const availableYears = YEAR_ORDER.filter(y => {
-    const yd = DATA_CACHE[y];
-    if (!yd) return false;
-    return yd.zones.some(z => z.teams.some(t => t.collegeName === schoolCollege));
-  });
-
-  // If current year has no data for this school, switch to first available year
-  if (!availableYears.includes(currentYear) && availableYears.length > 0) {
-    currentYear = availableYears[0];
-    DATA = DATA_CACHE[currentYear];
-  }
-
   document.getElementById('schoolZoneFilter').innerHTML = `
     <div class="section-subtitle" style="margin-top:var(--sp-lg)">赛季详情</div>
     <div class="filter-bar" style="padding-top:0">
@@ -2541,12 +3001,15 @@ function renderSchoolDetail() {
   renderHistoryChart();
   renderSchoolTypeFilter();
 
-  // If URL has type param, show detail
-  if (schoolType && TYPE_NAMES[schoolType]) {
-    showTypeDetail(schoolType);
+  // If URL has type param, show detail (and scroll into view on shared link arrival)
+  const validTypes = Object.keys(YEAR_CONFIG[currentYear].ladderFields || {});
+  if (schoolType && validTypes.includes(schoolType)) {
+    showTypeDetail(schoolType, scrollToType);
   } else {
+    schoolType = '';
     document.getElementById('schoolTypeDetail').style.display = 'none';
   }
+  syncSchoolUrl();
 }
 
 function setSchoolYear(year, el) {
@@ -2557,12 +3020,15 @@ function setSchoolYear(year, el) {
   DATA = null;
   const cfg = YEAR_CONFIG[year];
   if (cfg.gameStatTypes) {
-    schoolType = Object.keys(cfg.gameStatTypes)[0];
-  } else if (!TYPE_NAMES[schoolType]) {
+    if (!cfg.gameStatTypes[schoolType]) schoolType = Object.keys(cfg.gameStatTypes)[0];
+  } else if (schoolType && !TYPE_NAMES[schoolType]) {
     schoolType = 'Infantry';
   }
   loadData(year).then(data => {
     DATA = data;
+    const resolved = resolveCollegeInYear(schoolCollege, data, cfg);
+    if (resolved) schoolCollege = resolved;
+    schoolZone = '';
     detailCompareZones = [];
     detailYears = [];
     renderSchoolDetail();
@@ -2579,6 +3045,7 @@ function setSchoolZone(zoneId, el) {
   if (schoolType && TYPE_NAMES[schoolType]) {
     renderTypeDetail();
   }
+  syncSchoolUrl();
 }
 
 // ── Radar Chart ──
@@ -2758,6 +3225,7 @@ function setHistoryTab(tab, el) {
   el.closest('.filter-group').querySelectorAll('.pill').forEach(b => b.classList.remove('active'));
   el.classList.add('active');
   renderHistoryChart();
+  syncSchoolUrl();
 }
 
 function renderHistoryChart() {
@@ -2785,6 +3253,8 @@ function renderHistoryChart() {
 
   // Branch: match history tab uses HTML rendering, not canvas
   if (currentHistoryTab === 'match') {
+    disposeChart('schoolHistory');
+    wrap.style.display = 'block';
     renderMatchHistory(wrap, available);
     return;
   }
@@ -2905,13 +3375,16 @@ function toggleMatchSeason(header) {
   if (list.style.display === 'none') {
     list.style.display = '';
     arrow.textContent = '▾';
+    header.setAttribute('aria-expanded', 'true');
   } else {
     list.style.display = 'none';
     arrow.textContent = '▸';
+    header.setAttribute('aria-expanded', 'false');
   }
 }
 
 function renderMatchHistory(wrap, available) {
+  wrap.style.display = 'block';
   const data = getHistoryData(matchHistory, schoolCollege);
   if (!data || data.length === 0) {
     wrap.innerHTML = '<div class="type-detail-section"><p style="color:var(--ink-mute);padding:var(--sp-md)">无比赛数据</p></div>';
@@ -2943,21 +3416,23 @@ function renderMatchHistory(wrap, available) {
   }
 
   // Per-season breakdown (most recent first)
-  const reversedSeasons = [...allSeasons].reverse();
-  reversedSeasons.forEach(seasonData => {
+  const reversedSeasons = allSeasons.toReversed();
+  const collapseOlder = reversedSeasons.length > 2;
+  reversedSeasons.forEach((seasonData, sIdx) => {
     const season = seasonData.season;
     const ss = summary && summary.perSeason ? summary.perSeason[season] : null;
+    const expanded = !collapseOlder || sIdx === 0;
     html += '<div class="match-season-group">';
-    html += `<div class="match-season-header" onclick="toggleMatchSeason(this)" style="cursor:pointer">`;
-    html += '<span class="match-season-arrow">▾</span>';
+    html += `<button type="button" class="match-season-header" onclick="toggleMatchSeason(this)" aria-expanded="${expanded}" style="cursor:pointer;width:100%;background:none;border:none;border-bottom:1px solid var(--hairline-on-dark);color:inherit;text-align:left;font-family:inherit">`;
+    html += `<span class="match-season-arrow" aria-hidden="true">${expanded ? '▾' : '▸'}</span>`;
     html += `<span class="match-season-year">${season}</span>`;
     if (ss) {
       html += `<span class="match-season-record">${ss.wins}胜 ${ss.losses}负 ${ss.draws}平 · ${ss.wins + ss.losses + ss.draws}场</span>`;
     }
-    html += '</div>';
+    html += '</button>';
 
     // Match list
-    html += '<div class="match-list">';
+    html += `<div class="match-list"${expanded ? '' : ' style="display:none"'}>`;
     seasonData.matches.forEach(m => {
       const resultClass = m.result === 'win' ? 'match-win' : m.result === 'loss' ? 'match-loss' : 'match-draw';
       const resultLabel = m.result === 'win' ? '胜' : m.result === 'loss' ? '负' : '平';
@@ -3433,7 +3908,10 @@ function showTypeDetail(typeName, scroll) {
   const el = document.getElementById('schoolTypeDetail');
   el.style.display = 'block';
   renderTypeDetail();
-  if (scroll) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  syncSchoolUrl();
+  if (scroll) {
+    requestAnimationFrame(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  }
 }
 
 function renderTypeDetail() {
@@ -4186,18 +4664,27 @@ async function loadSchoolFile(region, school) {
   return request;
 }
 
+const HEATMAP_REGIONS_2026 = new Set(['南部赛区', '东部赛区', '北部赛区']);
+
+function getSchoolHeatmapRegion2026() {
+  if (!DATA) return null;
+  if (schoolZone && schoolZone !== 'all') {
+    const selected = DATA.zones.find(z => z.zoneId === schoolZone);
+    if (selected && HEATMAP_REGIONS_2026.has(selected.zoneName)) {
+      return selected.zoneName;
+    }
+  }
+  for (const z of DATA.zones) {
+    if (HEATMAP_REGIONS_2026.has(z.zoneName) && z.teams.some(t => t.collegeName === schoolCollege)) {
+      return z.zoneName;
+    }
+  }
+  return null;
+}
+
 // ── Ammo Chart ──
 async function renderAmmoChart(containerEl, typeName, renderId) {
-  // Find region
-  let region;
-  if (schoolZone === 'all') {
-    for (const z of DATA.zones) {
-      if (z.teams.some(t => t.collegeName === schoolCollege)) { region = z.zoneName; break; }
-    }
-  } else {
-    const zone = DATA.zones.find(z => z.zoneId === schoolZone);
-    if (zone) region = zone.zoneName;
-  }
+  const region = getSchoolHeatmapRegion2026();
   if (!region) return;
 
   // Load school data. The request is shared with the heatmap in this detail view.
@@ -4320,16 +4807,7 @@ async function renderAmmoChart(containerEl, typeName, renderId) {
 
 // ── Gold Income Chart (Sapper) ──
 async function renderGoldIncomeChart(containerEl, renderId) {
-  // Find region
-  let region;
-  if (schoolZone === 'all') {
-    for (const z of DATA.zones) {
-      if (z.teams.some(t => t.collegeName === schoolCollege)) { region = z.zoneName; break; }
-    }
-  } else {
-    const zone = DATA.zones.find(z => z.zoneId === schoolZone);
-    if (zone) region = zone.zoneName;
-  }
+  const region = getSchoolHeatmapRegion2026();
   if (!region) return;
 
   // Load school data. The request is shared with the heatmap in this detail view.
@@ -4504,21 +4982,7 @@ function getHeatmapTypeNames(typeName) {
 
 async function renderSchoolHeatmap(containerEl, typeName, renderId) {
   const heatmapTypes = getHeatmapTypeNames(typeName);
-
-  // Find the region for this school based on zone
-  let region;
-  if (schoolZone === 'all') {
-    // Find first zone where this school exists
-    for (const z of DATA.zones) {
-      if (z.teams.some(t => t.collegeName === schoolCollege)) {
-        region = z.zoneName;
-        break;
-      }
-    }
-  } else {
-    const zone = DATA.zones.find(z => z.zoneId === schoolZone);
-    if (zone) region = zone.zoneName;
-  }
+  const region = getSchoolHeatmapRegion2026();
   if (!region) return;
 
   // Load school heatmap data. This is shared with the related chart request.
@@ -4659,6 +5123,42 @@ async function renderSchoolHeatmap(containerEl, typeName, renderId) {
   }
 }
 
+function attachDialogLightDismissFallback(dialog) {
+  if ('closedBy' in HTMLDialogElement.prototype) return;
+  const isOutside = (e) => {
+    const r = dialog.getBoundingClientRect();
+    return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+  };
+  let pressedOutside = false;
+  dialog.addEventListener('pointerdown', (e) => { pressedOutside = isOutside(e); });
+  dialog.addEventListener('pointerup', (e) => {
+    if (pressedOutside && isOutside(e)) dialog.close();
+  });
+}
+
+function openModalDialog({ id, className = '', titleId, innerHTML, onOpen }) {
+  const existing = id ? document.getElementById(id) : null;
+  if (existing) existing.remove();
+
+  const dialog = document.createElement('dialog');
+  if (id) dialog.id = id;
+  dialog.className = `rm-dialog ${className}`.trim();
+  dialog.setAttribute('closedby', 'any');
+  if (titleId) dialog.setAttribute('aria-labelledby', titleId);
+  dialog.innerHTML = innerHTML;
+
+  dialog.addEventListener('close', () => {
+    dialog.returnValue = '';
+    dialog.remove();
+  });
+  attachDialogLightDismissFallback(dialog);
+
+  document.body.appendChild(dialog);
+  dialog.showModal();
+  if (onOpen) onOpen(dialog);
+  return dialog;
+}
+
 function openDistribution(field, zoneId) {
   const cfg = YEAR_CONFIG[currentYear];
   const robots = getRobots(zoneId, schoolType);
@@ -4672,24 +5172,24 @@ function openDistribution(field, zoneId) {
   const zone = DATA.zones.find(z => z.zoneId === zoneId);
   const zoneName = zone ? zone.zoneName : '';
 
-  // Create overlay
-  const overlay = document.createElement('div');
-  overlay.className = 'dist-overlay';
-  overlay.addEventListener('click', e => { if (e.target === overlay) overlay.remove(); });
-
-  const displayW = Math.min(600, window.innerWidth * 0.85);
-  const displayH = 320;
-  overlay.innerHTML = `
-    <div class="dist-panel">
-      <button class="dist-close" onclick="this.closest('.dist-overlay').remove()">&times;</button>
-      <div class="dist-title">${esc(fieldLabel)} 分布</div>
-      <div class="dist-subtitle">${esc(schoolCollege)} · ${esc(TYPE_NAMES[schoolType])} · ${esc(zoneName)} · ${values.length} 支队伍</div>
-      <canvas id="distCanvas" width="${displayW*2}" height="${displayH*2}" style="width:${displayW}px;height:${displayH}px"></canvas>
-    </div>
-  `;
-  document.body.appendChild(overlay);
-  const canvas = document.getElementById('distCanvas');
-  drawDistributionChart(canvas, values, myValue, fieldLabel);
+  const displayW = Math.min(590, Math.floor(window.innerWidth * 0.82));
+  const displayH = 300;
+  openModalDialog({
+    id: 'distModalDialog',
+    titleId: 'distDialogTitle',
+    innerHTML: `
+      <div class="dist-panel">
+        <form method="dialog"><button type="submit" class="dist-close" aria-label="关闭">&times;</button></form>
+        <h1 class="dist-title" id="distDialogTitle">${esc(fieldLabel)} 分布</h1>
+        <div class="dist-subtitle">${esc(schoolCollege)} · ${esc(TYPE_NAMES[schoolType])} · ${esc(zoneName)} · ${values.length} 支队伍</div>
+        <canvas id="distCanvas" width="${displayW*2}" height="${displayH*2}" style="width:100%;max-width:${displayW}px;height:auto;display:block"></canvas>
+      </div>
+    `,
+    onOpen: (dialog) => {
+      const canvas = dialog.querySelector('#distCanvas');
+      if (canvas) drawDistributionChart(canvas, values, myValue, fieldLabel);
+    },
+  });
 }
 
 function drawDistributionChart(canvas, values, myValue, fieldLabel) {
@@ -4903,7 +5403,7 @@ function renderCompareStageTabs(stageOptions = getCompareStageOptions()) {
   const container = document.getElementById('compareStageFilter');
   if (!container) return;
   if (stageOptions.length === 0) {
-    container.innerHTML = '';
+    container.replaceChildren();
     return;
   }
   container.innerHTML = `
@@ -5119,9 +5619,11 @@ function renderComparePage() {
       <select class="compare-select" onchange="onCompareSlotChange(${idx},'college',this.value)" style="min-width:180px">
         ${colleges.map(c => `<option value="${esc(c.name)}"${c.name===slot.college?' selected':''}>${esc(c.name)}</option>`).join('')}
       </select>
-      ${idx > 0 ? `<button class="compare-reorder" onclick="moveCompareSlot(${idx},-1)">↑</button>` : ''}
-      ${idx < compareSlots.length - 1 ? `<button class="compare-reorder" onclick="moveCompareSlot(${idx},1)">↓</button>` : ''}
-      ${compareSlots.length > 1 ? `<button class="compare-remove" onclick="removeCompareSlot(${idx})">×</button>` : ''}
+      <div class="compare-slot-actions">
+        ${idx > 0 ? `<button type="button" class="compare-reorder" aria-label="上移对比项" onclick="moveCompareSlot(${idx},-1)">↑</button>` : ''}
+        ${idx < compareSlots.length - 1 ? `<button type="button" class="compare-reorder" aria-label="下移对比项" onclick="moveCompareSlot(${idx},1)">↓</button>` : ''}
+        ${compareSlots.length > 1 ? `<button type="button" class="compare-remove" aria-label="移除对比项" onclick="removeCompareSlot(${idx})">×</button>` : ''}
+      </div>
     </div>`;
   }).join('');
 
@@ -5131,6 +5633,7 @@ function renderComparePage() {
 
   renderCompareStageTabs(stageOptions);
   renderCompareResult();
+  syncCompareUrl();
 }
 
 function setCompareType(type, el) {
@@ -5138,6 +5641,7 @@ function setCompareType(type, el) {
   el.closest('.filter-group').querySelectorAll('.pill').forEach(b => b.classList.remove('active'));
   el.classList.add('active');
   renderCompareResult();
+  syncCompareUrl();
 }
 
 function renderCompareResult() {
@@ -5146,7 +5650,7 @@ function renderCompareResult() {
   // ── All-types radar chart mode ──
   if (compareType === 'all') {
     if (compareSlots.length < 2) {
-      resultEl.innerHTML = '';
+      resultEl.replaceChildren();
       document.getElementById('compareHistoryWrap').style.display = 'none';
       return;
     }
@@ -5566,7 +6070,7 @@ function renderCompareH2H() {
   const matches = []; // { season, collegeA, collegeB, resultA, score, zone, group, order }
 
   colleges.forEach(college => {
-    const seasons = matchHistory.schools[college];
+    const seasons = getHistoryData(matchHistory, college);
     if (!seasons) return;
     seasons.forEach(seasonData => {
       seasonData.matches.forEach(m => {
@@ -5600,11 +6104,7 @@ function renderCompareH2H() {
   });
 
   // Group by season
-  const bySeason = {};
-  matches.forEach(m => {
-    if (!bySeason[m.season]) bySeason[m.season] = [];
-    bySeason[m.season].push(m);
-  });
+  const bySeason = Object.groupBy(matches, m => m.season);
 
   // Compute per-college head-to-head stats
   const stats = {};
@@ -5823,6 +6323,7 @@ function setQualifiersGroup(group, el) {
   el.closest('.filter-group').querySelectorAll('.pill').forEach(b => b.classList.remove('active'));
   el.classList.add('active');
   renderQualifiersContent();
+  syncQualifiersUrl();
 }
 
 function setQualifiersType(type, el) {
@@ -5832,6 +6333,7 @@ function setQualifiersType(type, el) {
   el.closest('.filter-group').querySelectorAll('.pill').forEach(b => b.classList.remove('active'));
   el.classList.add('active');
   renderQualifiersContent();
+  syncQualifiersUrl();
 }
 
 function onQualifiersSort(field, el) {
@@ -6010,10 +6512,21 @@ async function init() {
   showLoading();
   try {
     await loadCollegeLogos();
-    DATA = await loadData(currentYear);
-    await Promise.all([loadForumReports(), loadScoreHistory(), loadAssessmentHistory(), loadGoldcoinHistory(), loadMatchHistory(), loadAssemblyStats(), loadDartStats(), loadRadarStats(), loadTerrainStats(), loadRobotAwards()]);
-    // Pre-load all years for search
-    for (const y of YEAR_ORDER) { loadData(y); }
+    // Load all years + auxiliary datasets in parallel so direct shared links & year pills are immediately complete
+    await Promise.all([
+      ...YEAR_ORDER.map(y => loadData(y)),
+      loadForumReports(),
+      loadScoreHistory(),
+      loadAssessmentHistory(),
+      loadGoldcoinHistory(),
+      loadMatchHistory(),
+      loadAssemblyStats(),
+      loadDartStats(),
+      loadRadarStats(),
+      loadTerrainStats(),
+      loadRobotAwards(),
+    ]);
+    DATA = DATA_CACHE[currentYear];
     handleRoute();
   } catch (e) {
     console.error('Init failed:', e);
@@ -6053,6 +6566,8 @@ async function setYear(year, el) {
   renderFilters();
   renderLadder();
   renderTable();
+  const { route } = parseRouteLocation();
+  if (route === '#ladder' || route === '#data') syncMainUrl(route);
   hideLoading();
 }
 
@@ -6083,6 +6598,10 @@ function renderFilters() {
   const subZones = zones.filter(z => cfg.subRegionalIds.includes(z.zoneId));
   const otherZones = zones.filter(z => !cfg.subRegionalIds.includes(z.zoneId));
   const hasSubregional = cfg.subRegionalIds.length > 0;
+
+  const isDataSub = currentZone === 'subregional' || cfg.subRegionalIds.includes(currentZone);
+  const isLadderSub = ladderZone === 'subregional' || cfg.subRegionalIds.includes(ladderZone);
+
   const dataFiltersEl = document.getElementById('dataFilters');
   dataFiltersEl.innerHTML = `
     <div class="filter-group year-group">
@@ -6092,13 +6611,13 @@ function renderFilters() {
     ${zones.length > 0 ? `<div class="zone-filter">
       <div class="filter-group">
         <span class="filter-label">赛区</span>
-        ${zones.length > 1 ? '<button class="pill active" data-zone="all" onclick="setDataZone(\'all\',this)">全部</button>' : ''}
-        ${hasSubregional ? '<button class="pill" data-zone="subregional" onclick="setDataZone(\'subregional\',this)">分区赛</button>' : ''}
-        ${otherZones.map(z => `<button class="pill${zones.length===1?' active':''}" data-zone="${z.zoneId}" onclick="setDataZone('${z.zoneId}',this)">${z.zoneName}</button>`).join('')}
+        ${zones.length > 1 ? `<button class="pill${currentZone==='all'?' active':''}" data-zone="all" onclick="setDataZone('all',this)">全部</button>` : ''}
+        ${hasSubregional ? `<button class="pill${isDataSub?' active':''}" data-zone="subregional" onclick="setDataZone('subregional',this)">分区赛</button>` : ''}
+        ${otherZones.map(z => `<button class="pill${(zones.length===1 || currentZone===z.zoneId)?' active':''}" data-zone="${z.zoneId}" onclick="setDataZone('${z.zoneId}',this)">${z.zoneName}</button>`).join('')}
       </div>
-      ${hasSubregional ? `<div class="sub-pills" id="dataSubPills">
-        <button class="pill active" data-zone="subregional" onclick="setDataSubZone('subregional',this)">所有赛区</button>
-        ${subZones.map(z => `<button class="pill" data-zone="${z.zoneId}" onclick="setDataSubZone('${z.zoneId}',this)">${z.zoneName}</button>`).join('')}
+      ${hasSubregional ? `<div class="sub-pills${isDataSub?' show':''}" id="dataSubPills">
+        <button class="pill${currentZone==='subregional'?' active':''}" data-zone="subregional" onclick="setDataSubZone('subregional',this)">所有赛区</button>
+        ${subZones.map(z => `<button class="pill${currentZone===z.zoneId?' active':''}" data-zone="${z.zoneId}" onclick="setDataSubZone('${z.zoneId}',this)">${z.zoneName}</button>`).join('')}
       </div>` : '<div class="sub-pills" id="dataSubPills"></div>'}
     </div>` : ''}
     <div class="filter-group">
@@ -6117,13 +6636,13 @@ function renderFilters() {
     ${zones.length > 0 ? `<div class="zone-filter">
       <div class="filter-group">
         <span class="filter-label">赛区</span>
-        ${zones.length > 1 ? '<button class="pill active" data-zone="all" onclick="setLadderZone(\'all\',this)">全部</button>' : ''}
-        ${hasSubregional ? '<button class="pill" data-zone="subregional" onclick="setLadderZone(\'subregional\',this)">分区赛</button>' : ''}
-        ${otherZones.map(z => `<button class="pill${zones.length===1?' active':''}" data-zone="${z.zoneId}" onclick="setLadderZone('${z.zoneId}',this)">${z.zoneName}</button>`).join('')}
+        ${zones.length > 1 ? `<button class="pill${ladderZone==='all'?' active':''}" data-zone="all" onclick="setLadderZone('all',this)">全部</button>` : ''}
+        ${hasSubregional ? `<button class="pill${isLadderSub?' active':''}" data-zone="subregional" onclick="setLadderZone('subregional',this)">分区赛</button>` : ''}
+        ${otherZones.map(z => `<button class="pill${(zones.length===1 || ladderZone===z.zoneId)?' active':''}" data-zone="${z.zoneId}" onclick="setLadderZone('${z.zoneId}',this)">${z.zoneName}</button>`).join('')}
       </div>
-      ${hasSubregional ? `<div class="sub-pills" id="ladderSubPills">
-        <button class="pill active" data-zone="subregional" onclick="setLadderSubZone('subregional',this)">所有赛区</button>
-        ${subZones.map(z => `<button class="pill" data-zone="${z.zoneId}" onclick="setLadderSubZone('${z.zoneId}',this)">${z.zoneName}</button>`).join('')}
+      ${hasSubregional ? `<div class="sub-pills${isLadderSub?' show':''}" id="ladderSubPills">
+        <button class="pill${ladderZone==='subregional'?' active':''}" data-zone="subregional" onclick="setLadderSubZone('subregional',this)">所有赛区</button>
+        ${subZones.map(z => `<button class="pill${ladderZone===z.zoneId?' active':''}" data-zone="${z.zoneId}" onclick="setLadderSubZone('${z.zoneId}',this)">${z.zoneName}</button>`).join('')}
       </div>` : '<div class="sub-pills" id="ladderSubPills"></div>'}
     </div>` : ''}
     <div class="filter-group">
@@ -6141,12 +6660,14 @@ function setDataZone(zone, el) {
   const subPills = document.getElementById('dataSubPills');
   if (zone === 'subregional') {
     subPills.classList.add('show');
+    subPills.querySelectorAll('.pill').forEach(b => b.classList.toggle('active', b.dataset.zone === 'subregional'));
   } else {
     subPills.classList.remove('show');
     subPills.querySelectorAll('.pill').forEach(b => b.classList.remove('active'));
   }
   sortField = null;
   renderTable();
+  syncMainUrl('#data');
 }
 
 function setDataSubZone(zone, el) {
@@ -6156,6 +6677,7 @@ function setDataSubZone(zone, el) {
   el.classList.add('active');
   sortField = null;
   renderTable();
+  syncMainUrl('#data');
 }
 
 function setDataType(type, el) {
@@ -6164,6 +6686,7 @@ function setDataType(type, el) {
   el.classList.add('active');
   sortField = null;
   renderTable();
+  syncMainUrl('#data');
 }
 
 function setLadderZone(zone, el) {
@@ -6174,11 +6697,13 @@ function setLadderZone(zone, el) {
   const subPills = document.getElementById('ladderSubPills');
   if (zone === 'subregional') {
     subPills.classList.add('show');
+    subPills.querySelectorAll('.pill').forEach(b => b.classList.toggle('active', b.dataset.zone === 'subregional'));
   } else {
     subPills.classList.remove('show');
     subPills.querySelectorAll('.pill').forEach(b => b.classList.remove('active'));
   }
   renderLadder();
+  syncMainUrl('#ladder');
 }
 
 function setLadderSubZone(zone, el) {
@@ -6187,6 +6712,7 @@ function setLadderSubZone(zone, el) {
   subPills.querySelectorAll('.pill').forEach(b => b.classList.remove('active'));
   el.classList.add('active');
   renderLadder();
+  syncMainUrl('#ladder');
 }
 
 function setLadderType(type, el) {
@@ -6194,6 +6720,7 @@ function setLadderType(type, el) {
   el.closest('.filter-group').querySelectorAll('.pill').forEach(b => b.classList.remove('active'));
   el.classList.add('active');
   renderLadder();
+  syncMainUrl('#ladder');
 }
 
 // ── Get robots list (flattened) ──
@@ -6245,7 +6772,7 @@ function renderLadder() {
     noteEl.textContent = `按「${cfg.label}」排名`;
   }
   el.innerHTML = top.map(r => `
-    <div class="ladder-card${r._rankBest <= 3 ? ' rank-' + r._rankBest : ''}" data-college="${esc(r.collegeName)}" data-type="${r.type}" style="cursor:pointer">
+    <div class="ladder-card${r._rankBest <= 3 ? ' rank-' + r._rankBest : ''}" data-college="${esc(r.collegeName)}" data-type="${r.type}" data-zone="${esc(r._zoneId || '')}" tabindex="0" role="button" style="cursor:pointer">
       <div class="ladder-rank${r._rankBest <= 3 ? ' top3' : ''}">${r._rankBest}</div>
       <img class="ladder-logo" src="${esc(r.collegeLogo)}" alt="" loading="lazy" width="40" height="40" style="background:#fff;padding:2px;border-radius:50%">
       <div class="ladder-info">
@@ -6258,74 +6785,63 @@ function renderLadder() {
 }
 
 function openLadderMethodModal() {
-  const existing = document.getElementById('ladderMethodOverlay');
-  if (existing) existing.remove();
-
-  const overlay = document.createElement('div');
-  overlay.id = 'ladderMethodOverlay';
-  overlay.className = 'dist-overlay';
-  const closeModal = () => {
-    overlay.remove();
-    document.removeEventListener('keydown', onKey);
-  };
-  const onKey = e => { if (e.key === 'Escape') closeModal(); };
-  document.addEventListener('keydown', onKey);
-  overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
-
-  overlay.innerHTML = `
-    <div class="dist-panel ladder-method-panel" role="dialog" aria-modal="true" aria-label="2026 天梯榜排行算法更新说明">
-      <button type="button" class="dist-close" aria-label="关闭">&times;</button>
-      <div class="dist-title">2026 天梯榜排行算法更新说明</div>
-      <div class="dist-subtitle">基于 RMUC 2026 机器人竞技奖获奖名单（区域赛 96 队统一排名）逆向拟合与验证</div>
-      <div class="ladder-method-list">
-        <div class="ladder-method-item">
-          <div class="ladder-method-head">
-            <span class="ladder-method-name">工程机器人 · 局均装配分数</span>
-            <span class="ladder-method-acc">区域赛 100% 还原 · 0 逆序</span>
+  openModalDialog({
+    id: 'ladderMethodDialog',
+    className: 'ladder-method-dialog',
+    titleId: 'ladderMethodDialogTitle',
+    innerHTML: `
+      <div class="dist-panel ladder-method-panel">
+        <form method="dialog"><button type="submit" class="dist-close" aria-label="关闭">&times;</button></form>
+        <h1 class="dist-title" id="ladderMethodDialogTitle">2026 天梯榜排行算法更新说明</h1>
+        <div class="dist-subtitle">基于 RMUC 2026 机器人竞技奖获奖名单（区域赛 96 队统一排名）逆向拟合与验证</div>
+        <div class="ladder-method-list">
+          <div class="ladder-method-item">
+            <div class="ladder-method-head">
+              <span class="ladder-method-name">工程机器人 · 局均装配分数</span>
+              <span class="ladder-method-acc">区域赛 100% 还原 · 0 逆序</span>
+            </div>
+            <div class="ladder-method-formula">(1 × 一级装配 + 10 × 二级装配 + 20 × 三级装配) / 局数</div>
+            <div class="ladder-method-desc">由原「局均装配经济」更新。官方按难度梯度给分（1 : 10 : 20），与 96 队区域赛获奖名单完全一致；复活赛/全国赛无分等级明细时自动使用 <code>局均装配次数 × (9.5×均装配等级 − 8.5)</code> 近似。</div>
           </div>
-          <div class="ladder-method-formula">(1 × 一级装配 + 10 × 二级装配 + 20 × 三级装配) / 局数</div>
-          <div class="ladder-method-desc">由原「局均装配经济」更新。官方按难度梯度给分（1 : 10 : 20），与 96 队区域赛获奖名单完全一致；复活赛/全国赛无分等级明细时自动使用 <code>局均装配次数 × (9.5×均装配等级 − 8.5)</code> 近似。</div>
+          <div class="ladder-method-item">
+            <div class="ladder-method-head">
+              <span class="ladder-method-name">飞镖系统 · 局均飞镖加权分</span>
+              <span class="ladder-method-acc">区域赛 100% 还原 · 0 逆序</span>
+            </div>
+            <div class="ladder-method-formula">(1 × 前哨站 + 10 × 固定 + 20 × 随机固定 + 200 × 随机移动 + 400 × 末端移动) / 局数</div>
+            <div class="ladder-method-desc">由原「场均关键伤害」更新。官方对高难度移动目标赋予极高权重，区域赛 47 支有命中队伍顺序零逆序，0 命中队伍均对应优秀奖。</div>
+          </div>
+          <div class="ladder-method-item">
+            <div class="ladder-method-head">
+              <span class="ladder-method-name">英雄 / 无人机 / 哨兵 · 场均伤害量</span>
+              <span class="ladder-method-acc">区域赛 100% 档位还原</span>
+            </div>
+            <div class="ladder-method-formula">eagHurt（场均伤害量）</div>
+            <div class="ladder-method-desc">英雄由原「场均关键伤害」更新，无人机与哨兵保持不变。三兵种的一/二/三/优秀奖切分与官方名单 100% 一致（Kendall τ ≥ 0.995）。</div>
+          </div>
+          <div class="ladder-method-item">
+            <div class="ladder-method-head">
+              <span class="ladder-method-name">步兵机器人 · 场均伤害量</span>
+              <span class="ladder-method-acc">区域赛 81.2% 还原（受单台最优影响）</span>
+            </div>
+            <div class="ladder-method-formula">eagHurt（场均伤害量）</div>
+            <div class="ladder-method-desc">由原「K+0.4A」更新，与官方伤害量排名口径对齐（相关性由 0.77 提升至 0.94）。因公开数据仅提供单条聚合步兵指标，而官方按 3/4 号步兵中单台最优者排名，单核步兵队伍实际名次会略高于聚合值。</div>
+          </div>
+          <div class="ladder-method-item">
+            <div class="ladder-method-head">
+              <span class="ladder-method-name">雷达 · 雷达综合拟合分</span>
+              <span class="ladder-method-acc">区域赛 83.2% 还原 · 一等奖 12/14</span>
+            </div>
+            <div class="ladder-method-formula">局均标记易伤时长 + 200 × 局均解析成功次数 + 1 × 局均反制无人机时长</div>
+            <div class="ladder-method-desc">由原单一「局均易伤时长」更新（档位还原度由 72.6% 提升至 83.2%）。官方还细化区分解析干扰源难度等级（最高 2 级）与双倍易伤有效伤害，因公开接口未提供分难度明细，此处采用最优线性拟合公式。</div>
+          </div>
         </div>
-        <div class="ladder-method-item">
-          <div class="ladder-method-head">
-            <span class="ladder-method-name">飞镖系统 · 局均飞镖加权分</span>
-            <span class="ladder-method-acc">区域赛 100% 还原 · 0 逆序</span>
-          </div>
-          <div class="ladder-method-formula">(1 × 前哨站 + 10 × 固定 + 20 × 随机固定 + 200 × 随机移动 + 400 × 末端移动) / 局数</div>
-          <div class="ladder-method-desc">由原「场均关键伤害」更新。官方对高难度移动目标赋予极高权重，区域赛 47 支有命中队伍顺序零逆序，0 命中队伍均对应优秀奖。</div>
-        </div>
-        <div class="ladder-method-item">
-          <div class="ladder-method-head">
-            <span class="ladder-method-name">英雄 / 无人机 / 哨兵 · 场均伤害量</span>
-            <span class="ladder-method-acc">区域赛 100% 档位还原</span>
-          </div>
-          <div class="ladder-method-formula">eagHurt（场均伤害量）</div>
-          <div class="ladder-method-desc">英雄由原「场均关键伤害」更新，无人机与哨兵保持不变。三兵种的一/二/三/优秀奖切分与官方名单 100% 一致（Kendall τ ≥ 0.995）。</div>
-        </div>
-        <div class="ladder-method-item">
-          <div class="ladder-method-head">
-            <span class="ladder-method-name">步兵机器人 · 场均伤害量</span>
-            <span class="ladder-method-acc">区域赛 81.2% 还原（受单台最优影响）</span>
-          </div>
-          <div class="ladder-method-formula">eagHurt（场均伤害量）</div>
-          <div class="ladder-method-desc">由原「K+0.4A」更新，与官方伤害量排名口径对齐（相关性由 0.77 提升至 0.94）。因公开数据仅提供单条聚合步兵指标，而官方按 3/4 号步兵中单台最优者排名，单核步兵队伍实际名次会略高于聚合值。</div>
-        </div>
-        <div class="ladder-method-item">
-          <div class="ladder-method-head">
-            <span class="ladder-method-name">雷达 · 雷达综合拟合分</span>
-            <span class="ladder-method-acc">区域赛 83.2% 还原 · 一等奖 12/14</span>
-          </div>
-          <div class="ladder-method-formula">局均标记易伤时长 + 200 × 局均解析成功次数 + 1 × 局均反制无人机时长</div>
-          <div class="ladder-method-desc">由原单一「局均易伤时长」更新（档位还原度由 72.6% 提升至 83.2%）。官方还细化区分解析干扰源难度等级（最高 2 级）与双倍易伤有效伤害，因公开接口未提供分难度明细，此处采用最优线性拟合公式。</div>
+        <div class="ladder-method-footer">
+          数据依据：<a href="https://www.robomaster.com/zh-CN/resource/pages/announcement/1920" target="_blank" rel="noopener">RoboMaster 2026 机甲大师超级对抗赛机器人竞技奖获奖名单（官方公告 1920）</a>。2024 / 2025 赛季保持原有排行口径不变。
         </div>
       </div>
-      <div class="ladder-method-footer">
-        数据依据：<a href="https://www.robomaster.com/zh-CN/resource/pages/announcement/1920" target="_blank" rel="noopener">RoboMaster 2026 机甲大师超级对抗赛机器人竞技奖获奖名单（官方公告 1920）</a>。2024 / 2025 赛季保持原有排行口径不变。
-      </div>
-    </div>
-  `;
-  overlay.querySelector('.dist-close').addEventListener('click', closeModal);
-  document.body.appendChild(overlay);
+    `,
+  });
 }
 
 // ── Data Table ──
@@ -6519,14 +7035,24 @@ function getHistoryChartData(dataObj, college, tabKey) {
 }
 
 // ── Search ──
-document.getElementById('searchInput').addEventListener('input', () => renderTable());
+document.getElementById('searchInput').addEventListener('input', () => {
+  renderTable();
+  const { route } = parseRouteLocation();
+  if (route === '#data') syncMainUrl('#data');
+});
 
-// ── Routing ──
-
-// ── Click delegation for ladder cards & table rows ──
+// ── Click & keyboard delegation for ladder cards & table rows ──
 document.getElementById('ladderBoard').addEventListener('click', function(e) {
   const card = e.target.closest('.ladder-card[data-college]');
-  if (card) navigateToSchool(card.dataset.college, card.dataset.type, currentYear);
+  if (card) navigateToSchool(card.dataset.college, card.dataset.type, currentYear, card.dataset.zone);
+});
+document.getElementById('ladderBoard').addEventListener('keydown', function(e) {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  const card = e.target.closest('.ladder-card[data-college]');
+  if (card) {
+    e.preventDefault();
+    navigateToSchool(card.dataset.college, card.dataset.type, currentYear, card.dataset.zone);
+  }
 });
 document.getElementById('tableBody').addEventListener('click', function(e) {
   const row = e.target.closest('tr[data-college]');
@@ -6548,15 +7074,32 @@ function isMobile() {
   return window.innerWidth <= 600;
 }
 
-function toggleNav() {
-  document.querySelector('.nav').classList.toggle('nav-open');
+function setNavOpen(open) {
+  const nav = document.querySelector('.nav');
+  const btn = document.getElementById('navToggleBtn');
+  if (!nav) return;
+  nav.classList.toggle('nav-open', open);
+  if (btn) btn.setAttribute('aria-expanded', String(open));
 }
 
-// Close nav when a mobile link is clicked
+function toggleNav() {
+  const nav = document.querySelector('.nav');
+  if (!nav) return;
+  setNavOpen(!nav.classList.contains('nav-open'));
+}
+
+// Close nav when a mobile link is clicked, tapping outside, or pressing Escape
 document.querySelector('.nav-links').addEventListener('click', function(e) {
-  if (e.target.tagName === 'A') {
-    document.querySelector('.nav').classList.remove('nav-open');
+  if (e.target.tagName === 'A') setNavOpen(false);
+});
+document.addEventListener('click', function(e) {
+  const nav = document.querySelector('.nav');
+  if (nav && nav.classList.contains('nav-open') && !nav.contains(e.target)) {
+    setNavOpen(false);
   }
+});
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') setNavOpen(false);
 });
 
 // ── Orientation / Resize Handler ──

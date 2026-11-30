@@ -20,6 +20,13 @@ EXACT_NORMALIZE = {
     "合肥工业大学宣城校区": "合肥工业大学（宣城校区）",
     "桂林电子科技大学信息科技学院": "桂林信息科技学院",
     "北京理工大学（珠海）": "北京理工大学珠海学院",
+    "应急管理大学": "华北科技学院",
+    "深圳信息职业技术学院": "深圳信息职业技术大学",
+    "重庆三峡学院": "重庆三峡科技大学",
+    "陆军勤务学院": "联勤保障部队工程大学",
+    "闽江学院": "闽江大学",
+    "陆军装甲兵学院": "陆军兵种大学",
+    "常熟理工学院": "苏州工学院",
     "厦门大学嘉庚学院&厦门大学漳州校区": "厦门大学嘉庚学院",
     "江苏城市职业学院": "江苏城市职业学院",
     # Normalize half-width parens in specific known cases
@@ -61,6 +68,7 @@ def main():
         group = match.get("group", "")
         order = match.get("order", 0)
         order_number = match.get("orderNumber", 0)
+        started_at = match.get("planStartedAt", "")
         blue_college = normalize(match.get("blueCollegeName", ""))
         red_college = normalize(match.get("redCollegeName", ""))
         blue_team = match.get("blueTeamName", "")
@@ -87,6 +95,7 @@ def main():
                 "zone": zone,
                 "group": stage,
                 "order": str(order),
+                "_sortKey": (started_at, int(order_number) if str(order_number).isdigit() else 0, int(order) if str(order).isdigit() else 0),
                 "opponentTeam": red_team,
                 "ownTeam": blue_team,
             })
@@ -106,6 +115,7 @@ def main():
                 "zone": zone,
                 "group": stage,
                 "order": str(order),
+                "_sortKey": (started_at, int(order_number) if str(order_number).isdigit() else 0, int(order) if str(order).isdigit() else 0),
                 "opponentTeam": blue_team,
                 "ownTeam": red_team,
             })
@@ -124,7 +134,7 @@ def main():
         school_data = schools[college_name]
         seasons_list = []
         for season in sorted(school_data.keys(), key=int):
-            matches = sorted(school_data[season], key=lambda m: m["order"])
+            matches = sorted(school_data[season], key=lambda m: m.pop("_sortKey"))
             seasons_list.append({
                 "season": season,
                 "matches": matches,
