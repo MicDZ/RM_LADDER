@@ -7,7 +7,7 @@
           "url": "https://bbs.robomaster.com/article/2257379",
           "author": "Yelle233",
           "date": "2026-11-23",
-          "likes": 21
+          "likes": 24
         },
         {
           "title": "【RM2026-导航开源】青岛大学未来战队",
@@ -23,7 +23,7 @@
           "url": "https://bbs.robomaster.com/article/2257379",
           "author": "Yelle233",
           "date": "2026-11-23",
-          "likes": 21
+          "likes": 24
         }
       ],
       "步兵": [
@@ -32,7 +32,7 @@
           "url": "https://bbs.robomaster.com/article/1941943",
           "author": "DDW",
           "date": "2026-08-22",
-          "likes": 10
+          "likes": 11
         },
         {
           "title": "[RM2026-全向轮步兵机器人机械结构开源】青岛大学-未来战队",
@@ -46,7 +46,7 @@
           "url": "https://bbs.robomaster.com/article/716356",
           "author": "我爱人类",
           "date": "2025-06-09",
-          "likes": 32
+          "likes": 33
         }
       ],
       "工程": [
@@ -55,7 +55,7 @@
           "url": "https://bbs.robomaster.com/article/1892262",
           "author": "w_",
           "date": "2026-06-17",
-          "likes": 32
+          "likes": 33
         }
       ],
       "无人机": [
@@ -75,7 +75,7 @@
           "url": "https://bbs.robomaster.com/article/2257369",
           "author": "Pure",
           "date": "2026-11-22",
-          "likes": 13
+          "likes": 16
         }
       ],
       "雷达": [
@@ -107,14 +107,14 @@
           "url": "https://bbs.robomaster.com/article/1941627",
           "author": "二叶",
           "date": "2026-08-22",
-          "likes": 44
+          "likes": 45
         },
         {
           "title": "【RM2026 复旦大学 星云EGA战队】平衡步兵强化学习控制训练开源",
           "url": "https://bbs.robomaster.com/article/1940342",
           "author": "杨陆宇",
           "date": "2026-08-18",
-          "likes": 115
+          "likes": 117
         },
         {
           "title": "【RM2026-复旦大学-星云EGA战队】过洞步兵&哨兵机器人机械结构开源",
@@ -150,7 +150,7 @@
           "url": "https://bbs.robomaster.com/article/2257369",
           "author": "Pure",
           "date": "2026-11-22",
-          "likes": 13
+          "likes": 16
         }
       ]
     },
@@ -161,7 +161,7 @@
           "url": "https://bbs.robomaster.com/article/2018237",
           "author": "EYYC",
           "date": "2026-11-18",
-          "likes": 28
+          "likes": 32
         },
         {
           "title": "【RM2025-超级电容硬件开源】香港科技大学（广州）【更新软件】",
@@ -235,7 +235,7 @@
           "url": "https://bbs.robomaster.com/article/1895855",
           "author": "Fallengold",
           "date": "2026-06-24",
-          "likes": 46
+          "likes": 47
         },
         {
           "title": "【香港科技大学（广州）】EtherCAT转CAN模块开源 软件+硬件",
@@ -431,7 +431,7 @@
           "url": "https://bbs.robomaster.com/article/1943339",
           "author": "半盏",
           "date": "2026-08-26",
-          "likes": 18
+          "likes": 19
         },
         {
           "title": "【RM2025-全向步兵机械结构开源】山东理工大学-齐奇战队",
@@ -550,7 +550,7 @@
           "url": "https://bbs.robomaster.com/article/803954",
           "author": "moxin",
           "date": "2025-08-31",
-          "likes": 47
+          "likes": 48
         },
         {
           "title": "[厦门理工单目雷达魔改]四川大学火锅战队2025赛季雷达站系统开源",
@@ -593,7 +593,7 @@
           "url": "https://bbs.robomaster.com/article/1971612",
           "author": "秋雨",
           "date": "2026-10-20",
-          "likes": 5
+          "likes": 6
         }
       ],
       "工程": [
@@ -602,7 +602,7 @@
           "url": "https://bbs.robomaster.com/article/1971612",
           "author": "秋雨",
           "date": "2026-10-20",
-          "likes": 5
+          "likes": 6
         },
         {
           "title": "【RM2026-工程高通底盘开源】大连理工大学-凌Bug战队",
@@ -687,7 +687,7 @@
           "url": "https://bbs.robomaster.com/article/1941628",
           "author": "Nomad Joe",
           "date": "2026-08-21",
-          "likes": 23
+          "likes": 24
         },
         {
           "title": "【RM2026 开源】北京理工大学追梦战队哨兵自主导航",
@@ -715,7 +715,7 @@
           "url": "https://bbs.robomaster.com/article/1438280",
           "author": "wzhh",
           "date": "2026-01-20",
-          "likes": 61
+          "likes": 62
         },
         {
           "title": "【RM2021-中心供弹英雄机械开源】北京理工大学",
@@ -770,7 +770,7 @@
           "url": "https://bbs.robomaster.com/article/1438280",
           "author": "wzhh",
           "date": "2026-01-20",
-          "likes": 61
+          "likes": 62
         }
       ],
       "英雄": [
@@ -895,7 +895,7 @@
           "url": "https://bbs.robomaster.com/article/1941197",
           "author": "Squirtle",
           "date": "2026-08-20",
-          "likes": 14
+          "likes": 15
         }
       ],
       "步兵": [
@@ -934,7 +934,7 @@
           "url": "https://bbs.robomaster.com/article/1941197",
           "author": "Squirtle",
           "date": "2026-08-20",
-          "likes": 14
+          "likes": 15
         }
       ],
       "英雄": [
@@ -970,7 +970,7 @@
           "url": "https://bbs.robomaster.com/article/1970483",
           "author": "Eamon",
           "date": "2026-09-29",
-          "likes": 13
+          "likes": 14
         },
         {
           "title": "【RM2026-雷达云台激光反制开源】深圳大学-RobotPilots战队",
@@ -991,7 +991,7 @@
           "url": "https://bbs.robomaster.com/article/1939253",
           "author": "RP",
           "date": "2026-08-15",
-          "likes": 21
+          "likes": 22
         },
         {
           "title": "【RM2024-深圳大学-RobotPilots战队-工程机器人机械结构开源】",
@@ -1007,7 +1007,7 @@
           "url": "https://bbs.robomaster.com/article/1970483",
           "author": "Eamon",
           "date": "2026-09-29",
-          "likes": 13
+          "likes": 14
         },
         {
           "title": "【RM2026-雷达云台激光反制开源】深圳大学-RobotPilots战队",
@@ -1021,7 +1021,7 @@
           "url": "https://bbs.robomaster.com/article/1942761",
           "author": "RP",
           "date": "2026-08-25",
-          "likes": 26
+          "likes": 27
         }
       ],
       "无人机": [
@@ -1155,7 +1155,7 @@
           "url": "https://bbs.robomaster.com/article/1969968",
           "author": "Efold〇",
           "date": "2026-09-28",
-          "likes": 51
+          "likes": 52
         },
         {
           "title": "【RM2024】首都师范大学 PIE战队 工程机器人机械部分开源",
@@ -1270,7 +1270,7 @@
           "url": "https://bbs.robomaster.com/article/1969791",
           "author": "Wcy",
           "date": "2026-09-17",
-          "likes": 19
+          "likes": 22
         },
         {
           "title": "【RM2025-次骞哨兵机器人机械结构开源】华南理工大学 华南虎战队",
@@ -1286,7 +1286,7 @@
           "url": "https://bbs.robomaster.com/article/1942489",
           "author": "瞄不了一点",
           "date": "2026-08-24",
-          "likes": 87
+          "likes": 92
         },
         {
           "title": "【RM2025-轮足步兵机器人机械结构开源】华南理工大学 华南虎战队",
@@ -1309,14 +1309,14 @@
           "url": "https://bbs.robomaster.com/article/816172",
           "author": "C.C",
           "date": "2025-11-01",
-          "likes": 111
+          "likes": 113
         },
         {
           "title": "RM AWARD 2025 华南理工大学 华南虎战队 陈翀 招新、培养、管理三方经验分享",
           "url": "https://bbs.robomaster.com/article/815698",
           "author": "C.C",
           "date": "2025-11-01",
-          "likes": 64
+          "likes": 65
         },
         {
           "title": "【RM2025-应星工程机器人机械结构开源】华南理工大学 华南虎战队",
@@ -1396,7 +1396,7 @@
           "url": "https://bbs.robomaster.com/article/776744",
           "author": "OldWu",
           "date": "2025-08-17",
-          "likes": 64
+          "likes": 65
         }
       ],
       "工程": [
@@ -1432,7 +1432,7 @@
           "url": "https://bbs.robomaster.com/article/1942944",
           "author": "影丨",
           "date": "2026-08-25",
-          "likes": 11
+          "likes": 12
         },
         {
           "title": "【RM2025超级电容控制板与超级电容组开源】哈尔滨工业大学威海HERO战队",
@@ -1506,7 +1506,7 @@
           "url": "https://bbs.robomaster.com/article/19321",
           "author": "你看看你",
           "date": "2024-08-28",
-          "likes": 8
+          "likes": 9
         }
       ],
       "英雄": [
@@ -1575,7 +1575,7 @@
           "url": "https://bbs.robomaster.com/article/19786",
           "author": "尘息",
           "date": "2025-02-08",
-          "likes": 29
+          "likes": 30
         },
         {
           "title": "哈尔滨工业大学 I Hiter 战队 2024 年雷达站算法开源",
@@ -1602,7 +1602,7 @@
           "url": "https://bbs.robomaster.com/article/1942944",
           "author": "影丨",
           "date": "2026-08-25",
-          "likes": 11
+          "likes": 12
         },
         {
           "title": "【RM2025-关于机械参数对性能影响的探索】哈尔滨工业大学（威海）HERO战队",
@@ -1836,7 +1836,7 @@
           "url": "https://bbs.robomaster.com/article/1938205",
           "author": "Acetone",
           "date": "2026-08-07",
-          "likes": 15
+          "likes": 16
         }
       ],
       "飞镖": [
@@ -1885,7 +1885,7 @@
           "url": "https://bbs.robomaster.com/article/1943679",
           "author": "永远的雪豹",
           "date": "2026-08-26",
-          "likes": 30
+          "likes": 33
         },
         {
           "title": "【RM2026-厦门大学嘉庚学院-TCR战队】压缩包过洞步兵机械开源",
@@ -1939,7 +1939,7 @@
           "url": "https://bbs.robomaster.com/article/1943679",
           "author": "永远的雪豹",
           "date": "2026-08-26",
-          "likes": 30
+          "likes": 33
         },
         {
           "title": "【RM2026-厦门大学嘉庚学院-TCR战队】压缩包过洞步兵机械开源",
@@ -1993,14 +1993,14 @@
           "url": "https://bbs.robomaster.com/article/1942756",
           "author": "DDW",
           "date": "2026-08-25",
-          "likes": 38
+          "likes": 39
         },
         {
           "title": "【RM2026-非变形过洞全向步兵机械结构&电控代码开源】常州大学 Climber战队",
           "url": "https://bbs.robomaster.com/article/1941943",
           "author": "DDW",
           "date": "2026-08-22",
-          "likes": 10
+          "likes": 11
         }
       ],
       "工程": [
@@ -2089,7 +2089,7 @@
           "url": "https://bbs.robomaster.com/article/803655",
           "author": "升F大调",
           "date": "2025-08-24",
-          "likes": 43
+          "likes": 44
         },
         {
           "title": "【2024赛季-空中机器人开源】哈尔滨工程大学",
@@ -2126,7 +2126,7 @@
           "url": "https://bbs.robomaster.com/article/1890337",
           "author": "白云仓鼠",
           "date": "2026-07-20",
-          "likes": 66
+          "likes": 67
         }
       ],
       "无人机": [
@@ -2189,7 +2189,7 @@
           "url": "https://bbs.robomaster.com/article/1938625",
           "author": "stve",
           "date": "2026-08-19",
-          "likes": 33
+          "likes": 34
         }
       ],
       "步兵": [
@@ -2198,7 +2198,7 @@
           "url": "https://bbs.robomaster.com/article/1883442",
           "author": "HECHEN",
           "date": "2026-04-15",
-          "likes": 11
+          "likes": 12
         },
         {
           "title": "【RM2025-全向轮中供步兵机械方案开源】沈阳理工大学 Ambition",
@@ -2216,7 +2216,7 @@
           "url": "https://bbs.robomaster.com/article/1942144",
           "author": "CCDA",
           "date": "2026-08-24",
-          "likes": 56
+          "likes": 57
         },
         {
           "title": "【RM2026-低成本带串口无控镖电源板开源】西安交通大学-笃行战队",
@@ -2255,7 +2255,7 @@
           "url": "https://bbs.robomaster.com/article/767135",
           "author": "刘Dream",
           "date": "2025-08-14",
-          "likes": 97
+          "likes": 98
         },
         {
           "title": "【RM2022-工程机器人机械开源】西安交通大学-笃行战队",
@@ -2296,7 +2296,7 @@
           "url": "https://bbs.robomaster.com/article/1937997",
           "author": "咪",
           "date": "2026-07-29",
-          "likes": 52
+          "likes": 53
         },
         {
           "title": "【RM2026-工程机器人自定义控制器程序开源】天津职业技术师范大学 RIEA津南虎战队",
@@ -2377,14 +2377,14 @@
           "url": "https://bbs.robomaster.com/article/715186",
           "author": "荷叶饭同学",
           "date": "2025-05-06",
-          "likes": 51
+          "likes": 52
         },
         {
           "title": "【RM2025-机械组纳新及新成员培训经验&资料】中南大学_胡元峰",
           "url": "https://bbs.robomaster.com/article/345274",
           "author": "荷叶饭同学",
           "date": "2024-12-17",
-          "likes": 33
+          "likes": 34
         },
         {
           "title": "【技术报告-中南大学FYT战队-RM2024步兵开源】中南大学技术报告",
@@ -2466,7 +2466,7 @@
           "url": "https://bbs.robomaster.com/article/1889453",
           "author": "Lany",
           "date": "2026-06-14",
-          "likes": 32
+          "likes": 33
         }
       ],
       "工程": [
@@ -2562,21 +2562,21 @@
           "url": "https://bbs.robomaster.com/article/803691",
           "author": "孙洪稷",
           "date": "2025-08-25",
-          "likes": 237
+          "likes": 239
         },
         {
           "title": "【RM2025-串联腿髋关节模块开源】青岛大学 未来战队",
           "url": "https://bbs.robomaster.com/article/716356",
           "author": "我爱人类",
           "date": "2025-06-09",
-          "likes": 32
+          "likes": 33
         },
         {
           "title": "【RM2025-双轮足式串联机器人开源】中南大学-荷叶饭",
           "url": "https://bbs.robomaster.com/article/715186",
           "author": "荷叶饭同学",
           "date": "2025-05-06",
-          "likes": 51
+          "likes": 52
         },
         {
           "title": "【RM2024-轮腿平衡电控代码、建模开源及机械&电控经验分享】香港大学 HerKules战队",
@@ -3072,7 +3072,7 @@
           "url": "https://bbs.robomaster.com/article/1884251",
           "author": "世界",
           "date": "2026-05-30",
-          "likes": 58
+          "likes": 60
         }
       ]
     },
@@ -3164,7 +3164,7 @@
           "url": "https://bbs.robomaster.com/article/1883640",
           "author": "YAO",
           "date": "2026-04-26",
-          "likes": 5
+          "likes": 6
         }
       ],
       "无人机": [
@@ -3196,7 +3196,7 @@
           "url": "https://bbs.robomaster.com/article/715241",
           "author": "Taylor",
           "date": "2025-05-15",
-          "likes": 33
+          "likes": 34
         },
         {
           "title": "华北理工大学Horizon工程组培训开源",
@@ -3230,7 +3230,7 @@
           "url": "https://bbs.robomaster.com/article/1883319",
           "author": "夜雨声幽",
           "date": "2026-04-06",
-          "likes": 10
+          "likes": 11
         }
       ],
       "哨兵": [
@@ -3257,7 +3257,7 @@
           "url": "https://bbs.robomaster.com/article/1883317",
           "author": "夜雨声幽",
           "date": "2026-04-06",
-          "likes": 11
+          "likes": 12
         }
       ]
     },
@@ -3417,7 +3417,7 @@
           "url": "https://bbs.robomaster.com/article/811243",
           "author": "魔法电容使",
           "date": "2025-09-21",
-          "likes": 64
+          "likes": 65
         }
       ],
       "哨兵": [
@@ -3426,7 +3426,7 @@
           "url": "https://bbs.robomaster.com/article/811243",
           "author": "魔法电容使",
           "date": "2025-09-21",
-          "likes": 64
+          "likes": 65
         }
       ]
     },
@@ -3544,7 +3544,7 @@
           "url": "https://bbs.robomaster.com/article/22156",
           "author": "ORZERO",
           "date": "2024-08-30",
-          "likes": 18
+          "likes": 19
         },
         {
           "title": "【RM AWARD 2024】中国科学技术大学+林鹏飞+工程机器人“框架法”设计方法及RM24工程机器人设计方案",
@@ -3626,7 +3626,7 @@
           "url": "https://bbs.robomaster.com/article/19786",
           "author": "尘息",
           "date": "2025-02-08",
-          "likes": 29
+          "likes": 30
         }
       ],
       "英雄": [
@@ -3651,7 +3651,7 @@
           "url": "https://bbs.robomaster.com/article/19321",
           "author": "你看看你",
           "date": "2024-08-28",
-          "likes": 8
+          "likes": 9
         }
       ]
     },
